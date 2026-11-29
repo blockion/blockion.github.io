@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suporte do Blockion</title>
+<meta name="description" content="Suporte do Blockion.">
+<meta name="theme-color" content="#060B0A">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRqYCAABXRUJQVlA4IJoCAADQDgCdASpAAEAAPjEUiEKiISEY+420IAMEsQBl6gpEg/s32c5FXRAP0r4Bj9AOs1/bc/XDuM8gG0b5Ka8acDtKXDfj+d60w3jRz4MnqLB2OjmQQiSrvzmVrLeMgTHP5/I9rRc1cyt7dlj8WRAlA3eekUyCswPUfXlvfuu0eoAAAP7//sYRd/Qz2/OA4I/v3CQDhc+/C4hDlQLvG5ZNPBbLhFpX5HozV29S1714T5OpQcTo/Vxxd5QmLx0Ue31TsCXaAbQjTzHX7KRmre2VvcO+bsXpmrhoRl/slN/dldAvxw1NvDdexggl7DMpMod0Onkp0VVT12qGQ7z+jBqY69993TDoAlk/QETm56FENYppUCRf77yM7G/fALceTqbnnGP5C9eHaH4WcPxGsa855KWqof6l/+Xph+B8hz/HGw4/qf6rq3P8oawHkONiyafXglLUK2NbUU/3CWteFhUkiBCHor4/px/+JXEMV5qw/2LMFeu0QradSffLeDn/X6Bl5f8WXPuFvv+GdL6UEO0NtJze/wpkutJwFK9RiXjDZq7/1wZAKqHURpOecCQy4/MWK2t/7B+xSTETvQiSzg6m8/+DW+3CMOI35IDcW8q9aQAKy31SOfhNYU2a17b99XQ3CxjxFpGtiQj0jzd+dEbn43KEPgIu7fNWxmAPGrob//1zBh14a8N0ivzf54+CjAuOusyfHNNj51r+jvAF4CCxXuIx+lzV3HwclYO0soCklBfsASkrFrNEdeIuHgaBhhP5mKi1QXRKB316momrNkSfAAe085MwKZOUNIcoZ/3wQ0LSjHT6p4F5gz8zZpHBnba5GWXXBF1yW0Z260YaFftuHj/ymkLldaLSverqK1qcL4Iar+S0oBDvwxgzAAA=">
+<link rel="apple-touch-icon" href="data:image/webp;base64,UklGRsIFAABXRUJQVlA4ILYFAADwKQCdASq0ALQAPj0ci0OiIaKVe5T4KAPEsrdur3TscDYcWGVnAP1u9W3/Kf4D2LecB1S3oAfoB1s/ku6rzfFWAK0XV4DSvKp9Ujdmecf7XFbEXfSW/Zp1r4fXtsD0fNozJOJtFQQdsmZhx/4WDJ2z1Ccj7X4CstL/Nr0sVBBnJ9udHRZnMMUOZ8jCJTQiBxDuBj/Z1MU7di/gUsC9TzarhrxYKHFyu4OLG8xjYMGRMKlKo4SAyP2TogKYWoSZNY2S0AOjwY+CJ33z9JYqneD0gl8HYVLHml8aAR4dRMhLH7r+1KDL1NoYjGONgNdw2fXC1CXyXIFBWONiVuRh2TogKYGJ5Ls4+CyNN2o9d6ZUrOeKuIYVE8xcORwGDcHtFdPyYff1fbfwUfkh5rSp6rH3yZo71xkou3eMebvXhj69GcON0oWt9jOL4mI4uB0MQm618Qzda+HsAAD+/Z2FSRnelFW4RVGyk5SvOhM7exQAgs0IkrE/JcJXY+rZlq9u5te2OEx8k6BgFvUnNB1biWJ+bFf6X5FaDtJrHaKoGcSzWK4wfBBT4l2cXUvLk5clyA/hqVjz3UcPZT/SvAR8WW0B28dG4x0G5cdw5E+QKCO6Uja7L4ee/Dvj6dwvHhNjeINhRw+dPHR6Sk1xkpk+Gbux5tCv2fylGewV7S0k9ZSh1iaBQ2vPilygGo34yZSfoC50m0uDrfoFkRvpbhW8q2XzXxWQBnr9pdopxtq0CzzbXogtsHbMfeDOcMxUTR1RY5w4ySuqBEHzwWEqUOEn+gMVH9hRd3+CbD4ueeBgrAd8jlh69wEA2pdyNOB3iKEXcnlKsgYFZ0mcamKuT0Hse4TTEnvSXgyGqdypr4y14tVSShmf/tFQxT1SclSTjZfbyRg9/XrnG1tJXgdhPxrAcSKQgTrvv96lGCoXdqH7Q469qWDFyPFtHH6COT/WYTWyeXCEgXtFeRVqOKtHr9/zzUP+sKg6WjLfx6SQI5i2yPSOv83K7wBI+B4EwjdvoA52jL8AB5fzx/WrP4Qv8H/OksXjINJw9RX4tI8tUz6rN+AKViyhR9jd/NeBSbYFhQjDa/f6Sv52inU+jzXmfxzvmboFkpYETIrr9u8ZFktu8MLUkGXG46H/Jny9k8kO9rxgzNEIOe6IUE72BpkeEl0dJRbKpVelmCFdrFxk8awn0vsRRPbMPV7sv9rCU4dvD9YT32nyJ+hT+PWBKqgw31QVXWcYyOa9Wi+4qMhYC/JE67TCT7dS5G8XXuWZDbf4maHTK16f+Dqe2E76tSt1AZSQFWkWc0ILixSAiCh0zpKq31dN0WBXftnGZ+y8mvwI6UKeXFzMDVtiGl9l6VgjSqxvmTBvbsG9A7ry3Ugx0dPN1+PTbCF6hez91nFcBWuOYxEeFNyJWKR/qHtu7c59BnmkzUlji3ve8bvtFz6GywfAiljdfMDNDCMH/V/MUxAVT+Lt0VP2Vn8f+ZxWoaY3og6sbVuOA8UW+enOchPD5GLK1lCpX5jRL6L4rm9KBuI1yDgpexr58lKCUrGBykvQ/tqhaZsRsSydQ7i9hMmmvY9lawkCExztwEip3GPdeHFSKapmKAXLHFg/u5cOS6e5YQfs6gDRuMdRTYZTuJIcnwZHxdjvqqa9/PB39oEWOP8TJTERN5UeSXIQkohqe5ygL0t6++5/XJrQ31sWyIQ6ekwV9W4pMjVgO7T0V3NVqqObwXBCLAPKEazQOKr93OzFt3zCsUie+KCXVJ3F1e6EuhLVqC6H9spiMuyJ1wa6QcLVeHw8dXta60Ltx//qZ1+SXyStC8eThfncmOsetBDKciDjR5bC+ykHmyHHLXLp/O94JA15KLjsBeqUgtGUZsZ0rBol155kY+Pz8iQnPpbDrAfzkoJb/QLqz610NebzWhVsPkhzL4o/YLHwaIJf+AKowSKiMfGTAAAAAAAA">
+<link rel="canonical" href="https://blockion.github.io/suporte.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap">
+<style>
+  :root{--fundo:#060B0A;--superficie:#111A18;--borda:#1E2A27;--acento:#3FE0B0;--sec:#8FA39E;--texto:#C7D4D0;
+    --ouro:#F5B33C;--perigo:#FF8A80;--apagado:#5B6B67;
+    /* A condensada manda no titulo e no numero. O corpo e o texto legal
+       ficam na fonte do sistema: condensada em texto corrido cansa. */
+    --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--texto);line-height:1.6;
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .caixa{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+  h1{color:#fff;font-size:29px;line-height:1.15;letter-spacing:-.8px;margin:44px 0 6px}
+  h1:first-of-type{margin-top:0}
+  h2{color:#fff;font-size:18px;margin:30px 0 9px;letter-spacing:-.3px}
+  p,li{font-size:15.5px}
+  a{color:var(--acento)}
+  .data{color:#5B6B67;font-size:13.5px;margin:0 0 26px}
+  .abas{display:flex;gap:8px;margin:0 0 30px;flex-wrap:wrap;position:sticky;top:0;
+        background:var(--fundo);padding:14px 0;z-index:2}
+  .abas button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--superficie);
+    color:var(--sec);border:1px solid var(--borda);border-radius:999px;padding:8px 16px}
+  .abas button[aria-selected="true"]{background:var(--acento);color:#04100C;border-color:var(--acento)}
+  .destaque{background:rgba(63,224,176,.08);border:1px solid var(--acento);border-radius:14px;
+            padding:14px 18px;margin:20px 0}
+  .destaque p{margin:0;color:#fff}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--borda);vertical-align:top}
+  th{color:#fff;font-weight:700}
+  [hidden]{display:none!important}
+  footer{color:#5B6B67;font-size:13px;margin-top:46px;border-top:1px solid var(--borda);padding-top:18px}
+  .alvo{position:relative;top:-70px;display:block;height:0}
+  .volta{display:inline-block;color:var(--sec);text-decoration:none;
+    font-size:14px;margin-bottom:18px}
+  .volta:hover{color:var(--acento)}
+  .outros{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="caixa">
+  <a class="volta" href="index.html">&larr; Blockion</a>
+
+  <div class="abas" role="tablist">
+    <button role="tab" aria-selected="true" data-lang="pt">Português</button>
+    <button role="tab" aria-selected="false" data-lang="en">English</button>
+    <button role="tab" aria-selected="false" data-lang="es">Español</button>
+  </div>
+
+  <section data-sec="pt" data-parte="suporte">
+<h1>Suporte do Blockion</h1>
+    <p>Qualquer dúvida, problema ou pedido, escreva para <a href="mailto:contatoblockion@gmail.com">contatoblockion@gmail.com</a>. Respondo em até 2 dias úteis, em português.</p>
+    <h2>Antes de escrever, o mais comum</h2>
+    <p><strong>O bloqueio não está pegando.</strong> Abra os Ajustes do iPhone, vá em Tempo de Uso e confirme que o Blockion continua autorizado. Se você tirou a autorização, o app não tem como bloquear nada.</p>
+    <p><strong>Paguei e o app diz que não sou assinante.</strong> Abra o Blockion, vá em Ajustes e toque em "Restaurar compra". Se você assinou com outra conta da Apple, entre com aquela conta primeiro.</p>
+    <p><strong>A foto do hábito não é aprovada.</strong> Tire a foto pela câmera do próprio app, com luz suficiente, mostrando a tarefa inteira. Foto de tela mostrando outra foto não vale.</p>
+    <p><strong>Quero cancelar a assinatura.</strong> O cancelamento é feito na Apple ou no Google, não dentro do app: Ajustes do iPhone, seu nome, Assinaturas. Apagar o app não cancela.</p>
+    <p><strong>Quero apagar minha conta e meus dados.</strong> Blockion, Ajustes, "Excluir conta". Apaga na hora, sem precisar falar comigo.</p>
+  </section>
+
+  <section data-sec="en" data-parte="suporte" hidden>
+<h1>Blockion Support</h1>
+    <p>For any question, problem or request, write to <a href="mailto:contatoblockion@gmail.com">contatoblockion@gmail.com</a>. I answer within 2 business days.</p>
+    <h2>Before you write, the common ones</h2>
+    <p><strong>Blocking is not working.</strong> Open iPhone Settings, go to Screen Time and confirm Blockion is still authorised. If you revoked it, the app cannot block anything.</p>
+    <p><strong>I paid and the app says I am not subscribed.</strong> Open Blockion, go to Settings and tap "Restore purchase". If you subscribed with a different Apple account, sign in with that one first.</p>
+    <p><strong>My habit photo keeps being rejected.</strong> Take it with the app's own camera, in enough light, showing the whole task. A photo of a screen showing another photo does not count.</p>
+    <p><strong>I want to cancel my subscription.</strong> Cancelling happens at Apple or Google, not inside the app: iPhone Settings, your name, Subscriptions. Deleting the app does not cancel it.</p>
+    <p><strong>I want to delete my account and my data.</strong> Blockion, Settings, "Delete account". It is immediate and you do not need to contact me.</p>
+  </section>
+
+  <section data-sec="es" data-parte="suporte" hidden>
+<h1>Soporte de Blockion</h1>
+    <p>Para cualquier duda, problema o pedido, escribe a <a href="mailto:contatoblockion@gmail.com">contatoblockion@gmail.com</a>. Respondo en hasta 2 días hábiles.</p>
+    <h2>Antes de escribir, lo más común</h2>
+    <p><strong>El bloqueo no funciona.</strong> Abre los Ajustes del iPhone, entra en Tiempo de Uso y confirma que Blockion sigue autorizado. Si le quitaste el permiso, la app no puede bloquear nada.</p>
+    <p><strong>Pagué y la app dice que no estoy suscrito.</strong> Abre Blockion, entra en Ajustes y toca "Restaurar compra". Si te suscribiste con otra cuenta de Apple, entra con esa cuenta primero.</p>
+    <p><strong>La foto del hábito no se aprueba.</strong> Tómala con la cámara de la propia app, con luz suficiente, mostrando la tarea entera. Una foto de una pantalla mostrando otra foto no vale.</p>
+    <p><strong>Quiero cancelar la suscripción.</strong> La cancelación se hace en Apple o Google, no dentro de la app: Ajustes del iPhone, tu nombre, Suscripciones. Borrar la app no cancela.</p>
+    <p><strong>Quiero borrar mi cuenta y mis datos.</strong> Blockion, Ajustes, "Excluir cuenta". Es inmediato y no necesitas hablar conmigo.</p>
+  </section>
+
+  <div class="outros"><a href="termos.html">Termos de uso</a> <a href="privacidade.html">Política de privacidade</a></div>
+  <footer>Blockion</footer>
+</div>
+<script>
+  var botoes = document.querySelectorAll('.abas button');
+  var secoes = document.querySelectorAll('section[data-sec]');
+  function mostrar(codigo) {
+    botoes.forEach(function (b) {
+      b.setAttribute('aria-selected', b.dataset.lang === codigo ? 'true' : 'false');
+    });
+    secoes.forEach(function (s) { s.hidden = s.dataset.sec !== codigo; });
+    document.documentElement.lang = codigo === 'pt' ? 'pt-BR' : codigo;
+  }
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      mostrar(b.dataset.lang);
+      if (location.hash) {
+        var alvo = document.querySelector(location.hash);
+        if (alvo) alvo.scrollIntoView();
+      }
+    });
+  });
+  var doNavegador = (navigator.language || 'pt').slice(0, 2).toLowerCase();
+  if (doNavegador === 'en' || doNavegador === 'es') mostrar(doNavegador);
+  if (location.hash) {
+    var a = document.querySelector(location.hash);
+    if (a) a.scrollIntoView();
+  }
+</script>
+</body>
+</html>

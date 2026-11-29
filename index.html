@@ -1,0 +1,1752 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockion: Bloqueio de Apps</title>
+<meta name="description" content="Você ganha uma bateria de tempo por dia. Só os apps que te prendem gastam essa bateria. Quando ela zera, eles trancam. iPhone e Android.">
+<meta name="theme-color" content="#060B0A">
+<!-- A LOGO DE VERDADE, a mesma do icone das lojas. Antes aqui havia um
+     Ion desenhado em SVG na mao, e ele viu a diferenca na aba do
+     navegador: "a logo do favicon esta zoada". -->
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRqYCAABXRUJQVlA4IJoCAADQDgCdASpAAEAAPjEUiEKiISEY+420IAMEsQBl6gpEg/s32c5FXRAP0r4Bj9AOs1/bc/XDuM8gG0b5Ka8acDtKXDfj+d60w3jRz4MnqLB2OjmQQiSrvzmVrLeMgTHP5/I9rRc1cyt7dlj8WRAlA3eekUyCswPUfXlvfuu0eoAAAP7//sYRd/Qz2/OA4I/v3CQDhc+/C4hDlQLvG5ZNPBbLhFpX5HozV29S1714T5OpQcTo/Vxxd5QmLx0Ue31TsCXaAbQjTzHX7KRmre2VvcO+bsXpmrhoRl/slN/dldAvxw1NvDdexggl7DMpMod0Onkp0VVT12qGQ7z+jBqY69993TDoAlk/QETm56FENYppUCRf77yM7G/fALceTqbnnGP5C9eHaH4WcPxGsa855KWqof6l/+Xph+B8hz/HGw4/qf6rq3P8oawHkONiyafXglLUK2NbUU/3CWteFhUkiBCHor4/px/+JXEMV5qw/2LMFeu0QradSffLeDn/X6Bl5f8WXPuFvv+GdL6UEO0NtJze/wpkutJwFK9RiXjDZq7/1wZAKqHURpOecCQy4/MWK2t/7B+xSTETvQiSzg6m8/+DW+3CMOI35IDcW8q9aQAKy31SOfhNYU2a17b99XQ3CxjxFpGtiQj0jzd+dEbn43KEPgIu7fNWxmAPGrob//1zBh14a8N0ivzf54+CjAuOusyfHNNj51r+jvAF4CCxXuIx+lzV3HwclYO0soCklBfsASkrFrNEdeIuHgaBhhP5mKi1QXRKB316momrNkSfAAe085MwKZOUNIcoZ/3wQ0LSjHT6p4F5gz8zZpHBnba5GWXXBF1yW0Z260YaFftuHj/ymkLldaLSverqK1qcL4Iar+S0oBDvwxgzAAA=">
+<link rel="apple-touch-icon" href="data:image/webp;base64,UklGRsIFAABXRUJQVlA4ILYFAADwKQCdASq0ALQAPj0ci0OiIaKVe5T4KAPEsrdur3TscDYcWGVnAP1u9W3/Kf4D2LecB1S3oAfoB1s/ku6rzfFWAK0XV4DSvKp9Ujdmecf7XFbEXfSW/Zp1r4fXtsD0fNozJOJtFQQdsmZhx/4WDJ2z1Ccj7X4CstL/Nr0sVBBnJ9udHRZnMMUOZ8jCJTQiBxDuBj/Z1MU7di/gUsC9TzarhrxYKHFyu4OLG8xjYMGRMKlKo4SAyP2TogKYWoSZNY2S0AOjwY+CJ33z9JYqneD0gl8HYVLHml8aAR4dRMhLH7r+1KDL1NoYjGONgNdw2fXC1CXyXIFBWONiVuRh2TogKYGJ5Ls4+CyNN2o9d6ZUrOeKuIYVE8xcORwGDcHtFdPyYff1fbfwUfkh5rSp6rH3yZo71xkou3eMebvXhj69GcON0oWt9jOL4mI4uB0MQm618Qzda+HsAAD+/Z2FSRnelFW4RVGyk5SvOhM7exQAgs0IkrE/JcJXY+rZlq9u5te2OEx8k6BgFvUnNB1biWJ+bFf6X5FaDtJrHaKoGcSzWK4wfBBT4l2cXUvLk5clyA/hqVjz3UcPZT/SvAR8WW0B28dG4x0G5cdw5E+QKCO6Uja7L4ee/Dvj6dwvHhNjeINhRw+dPHR6Sk1xkpk+Gbux5tCv2fylGewV7S0k9ZSh1iaBQ2vPilygGo34yZSfoC50m0uDrfoFkRvpbhW8q2XzXxWQBnr9pdopxtq0CzzbXogtsHbMfeDOcMxUTR1RY5w4ySuqBEHzwWEqUOEn+gMVH9hRd3+CbD4ueeBgrAd8jlh69wEA2pdyNOB3iKEXcnlKsgYFZ0mcamKuT0Hse4TTEnvSXgyGqdypr4y14tVSShmf/tFQxT1SclSTjZfbyRg9/XrnG1tJXgdhPxrAcSKQgTrvv96lGCoXdqH7Q469qWDFyPFtHH6COT/WYTWyeXCEgXtFeRVqOKtHr9/zzUP+sKg6WjLfx6SQI5i2yPSOv83K7wBI+B4EwjdvoA52jL8AB5fzx/WrP4Qv8H/OksXjINJw9RX4tI8tUz6rN+AKViyhR9jd/NeBSbYFhQjDa/f6Sv52inU+jzXmfxzvmboFkpYETIrr9u8ZFktu8MLUkGXG46H/Jny9k8kO9rxgzNEIOe6IUE72BpkeEl0dJRbKpVelmCFdrFxk8awn0vsRRPbMPV7sv9rCU4dvD9YT32nyJ+hT+PWBKqgw31QVXWcYyOa9Wi+4qMhYC/JE67TCT7dS5G8XXuWZDbf4maHTK16f+Dqe2E76tSt1AZSQFWkWc0ILixSAiCh0zpKq31dN0WBXftnGZ+y8mvwI6UKeXFzMDVtiGl9l6VgjSqxvmTBvbsG9A7ry3Ugx0dPN1+PTbCF6hez91nFcBWuOYxEeFNyJWKR/qHtu7c59BnmkzUlji3ve8bvtFz6GywfAiljdfMDNDCMH/V/MUxAVT+Lt0VP2Vn8f+ZxWoaY3og6sbVuOA8UW+enOchPD5GLK1lCpX5jRL6L4rm9KBuI1yDgpexr58lKCUrGBykvQ/tqhaZsRsSydQ7i9hMmmvY9lawkCExztwEip3GPdeHFSKapmKAXLHFg/u5cOS6e5YQfs6gDRuMdRTYZTuJIcnwZHxdjvqqa9/PB39oEWOP8TJTERN5UeSXIQkohqe5ygL0t6++5/XJrQ31sWyIQ6ekwV9W4pMjVgO7T0V3NVqqObwXBCLAPKEazQOKr93OzFt3zCsUie+KCXVJ3F1e6EuhLVqC6H9spiMuyJ1wa6QcLVeHw8dXta60Ltx//qZ1+SXyStC8eThfncmOsetBDKciDjR5bC+ykHmyHHLXLp/O94JA15KLjsBeqUgtGUZsZ0rBol155kY+Pz8iQnPpbDrAfzkoJb/QLqz610NebzWhVsPkhzL4o/YLHwaIJf+AKowSKiMfGTAAAAAAAA">
+<link rel="canonical" href="https://blockion.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Blockion">
+<meta property="og:title" content="Seus apps ficam trancados. Até você cumprir um hábito.">
+<meta property="og:description" content="Você ganha uma bateria de tempo por dia. Só os apps que te prendem gastam essa bateria. Quando ela zera, eles trancam. Cumpra um hábito e ela recarrega.">
+<meta property="og:url" content="https://blockion.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- A MESMA fonte de display do app (pac47): BarlowCondensed. O site e o
+     app tem que parecer a mesma coisa - quem clica no TikTok e cai aqui
+     precisa reconhecer a tela quando abrir o aplicativo. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap">
+<style>
+  :root{--fundo:#060B0A;--superficie:#111A18;--borda:#1E2A27;--acento:#3FE0B0;--sec:#8FA39E;--texto:#C7D4D0;
+    --ouro:#F5B33C;--perigo:#FF8A80;--apagado:#5B6B67;
+    /* A condensada manda no titulo e no numero. O corpo e o texto legal
+       ficam na fonte do sistema: condensada em texto corrido cansa. */
+    --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+  *{box-sizing:border-box}
+
+  /* ------------------------------------------- a rolagem suave do menu
+     Clicar em "Como funciona", "Habitos", "Duvidas" ou "Suporte" passa
+     a deslizar a pagina em vez de pular. Quem pediu menos animacao no
+     sistema continua com o pulo seco.
+     O scroll-margin-top tira o titulo de baixo do cabecalho fixo, que
+     tem 62px. Os destinos .alvo (termos, privacidade, suporte) ja tem
+     o desvio proprio (top:-70px) e nao entram aqui. */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  section[id]{scroll-margin-top:78px}
+
+  /* Abertura: o topo e o heroi ENTRAM em vez de aparecer de uma vez.
+     E' animacao de CSS puro, sem javascript, de proposito: se algo
+     falhar o conteudo ja esta visivel, nunca some. O resto da pagina
+     continua com o .surge, que acorda na rolagem. */
+  @keyframes lp-entra{from{opacity:0;transform:translateY(16px)}
+                      to{opacity:1;transform:none}}
+  @keyframes lp-desce{from{opacity:0;transform:translateY(-10px)}
+                      to{opacity:1;transform:none}}
+  .lp-topo{animation:lp-desce .5s cubic-bezier(.2,.7,.3,1) both}
+  .lp-hero .lp>div>*{animation:lp-entra .62s cubic-bezier(.2,.7,.3,1) both}
+  .lp-hero .lp>div>*:nth-child(1){animation-delay:.08s}
+  .lp-hero .lp>div>*:nth-child(2){animation-delay:.16s}
+  .lp-hero .lp>div>*:nth-child(3){animation-delay:.24s}
+  .lp-hero .lp>div>*:nth-child(4){animation-delay:.30s}
+  .lp-hero .lp-bicho{animation:lp-entra .8s cubic-bezier(.2,.7,.3,1) .22s both}
+  @media (prefers-reduced-motion:reduce){
+    .lp-topo,.lp-hero .lp>div>*,.lp-hero .lp-bicho{animation:none}
+  }
+
+  /* o circulo do meio da barra agora e' BOTAO */
+  .lp-fone .barra button.meio{border:0;cursor:pointer;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent}
+  .lp-fone .barra button.meio svg{width:22px;height:22px;color:#04100C}
+  /* O mesmo pulinho da barra de abas do app: afunda pra 0,82 e volta com
+     easeOutBack, que passa um tiquinho de 1 antes de assentar. E' esse
+     retorno com sobra que faz parecer botao de verdade, e nao piscada. */
+  .lp-fone .barra button.meio.pulou{animation:abaPulo .23s ease-out}
+  @keyframes abaPulo{
+    0%{transform:scale(1)}
+    38%{transform:scale(.82)}
+    78%{transform:scale(1.06)}
+    100%{transform:scale(1)}
+  }
+  /* O anel que chama o toque. Para depois de 4 voltas: convite que nao
+     cala vira barulho. */
+  .lp-fone .barra button.meio::after{content:"";position:absolute;
+    width:62px;height:62px;border-radius:50%;
+    border:2px solid var(--acento);opacity:0;
+    animation:anelChama 2.6s ease-out 4;pointer-events:none}
+  @keyframes anelChama{
+    0%{transform:scale(1);opacity:.55}
+    70%,100%{transform:scale(1.5);opacity:0}
+  }
+  /* A dica e' uma PILULA presa embaixo do aparelho, com um biquinho
+     apontando pro botao. Como texto solto ela nao se lia como rotulo do
+     botao, e era a unica coisa da pagina sem caixa em volta.
+     O texto tem 13 caracteres nos dois estados ("Toque no raio" e
+     "Toque de novo"), entao a pilula nunca muda de largura: rotulo que
+     cresce e encolhe a cada toque e' pior do que rotulo nenhum. */
+  .lp-dica{position:relative;margin:18px 0 0;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 16px 7px;border-radius:999px;
+    background:rgba(63,224,176,.08);
+    border:1px solid rgba(63,224,176,.32);
+    font-family:var(--display);font-size:14px;font-weight:700;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--acento);
+    white-space:nowrap}
+  .lp-dica::before{content:"";position:absolute;top:-5px;left:50%;
+    width:9px;height:9px;margin-left:-4.5px;transform:rotate(45deg);
+    background:#0c1a17;border-left:1px solid rgba(63,224,176,.32);
+    border-top:1px solid rgba(63,224,176,.32)}
+  @media (max-width:420px){
+    .lp-dica{font-size:12.5px;letter-spacing:1.1px;padding:7px 13px 6px}
+  }
+
+  /* --------- A ENTRADA DOS BLOCOS.
+     Sobem 14px e aparecem quando entram na tela, uma vez so'. Dose
+     pequena de proposito: entrada forte em pagina de venda atrasa a
+     leitura de quem rolou rapido. */
+  .surge{opacity:0;transform:translateY(14px);
+    transition:opacity .5s ease-out,transform .5s ease-out}
+  .surge.dentro{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .lp-fone .barra button.meio::after{animation:none}
+    .lp-fone .barra button.meio.pulou{animation:none}
+    .surge{opacity:1;transform:none;transition:none}
+  }
+
+  body{margin:0;background:var(--fundo);color:var(--texto);line-height:1.6;
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .caixa{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+  h1{color:#fff;font-size:29px;line-height:1.15;letter-spacing:-.8px;margin:44px 0 6px}
+  h1:first-of-type{margin-top:0}
+  h2{color:#fff;font-size:18px;margin:30px 0 9px;letter-spacing:-.3px}
+  p,li{font-size:15.5px}
+  a{color:var(--acento)}
+  .data{color:#5B6B67;font-size:13.5px;margin:0 0 26px}
+  .abas{display:flex;gap:8px;margin:0 0 30px;flex-wrap:wrap;position:sticky;top:0;
+        background:var(--fundo);padding:14px 0;z-index:2}
+  .abas button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--superficie);
+    color:var(--sec);border:1px solid var(--borda);border-radius:999px;padding:8px 16px}
+  .abas button[aria-selected="true"]{background:var(--acento);color:#04100C;border-color:var(--acento)}
+  .destaque{background:rgba(63,224,176,.08);border:1px solid var(--acento);border-radius:14px;
+            padding:14px 18px;margin:20px 0}
+  .destaque p{margin:0;color:#fff}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--borda);vertical-align:top}
+  th{color:#fff;font-weight:700}
+  [hidden]{display:none!important}
+  footer{color:#5B6B67;font-size:13px;margin-top:46px;border-top:1px solid var(--borda);padding-top:18px}
+  .alvo{position:relative;top:-70px;display:block;height:0}
+
+  /* ---------------------------------------------------- a landing page */
+  .lp{max-width:1100px;margin:0 auto;padding:0 22px}
+  .lp-topo{position:sticky;top:0;z-index:5;background:rgba(6,11,10,.86);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--borda)}
+  .lp-topo .lp{display:flex;align-items:center;gap:26px;height:62px}
+  .lp-marca{font-size:19px;font-weight:800;letter-spacing:-.5px;color:#fff;
+    text-decoration:none;margin-right:auto}
+  .lp-topo nav{display:flex;gap:22px}
+  .lp-topo nav a{color:var(--sec);text-decoration:none;font-size:14.5px;
+    font-weight:600}
+  .lp-topo nav a:hover{color:#fff}
+  .lp-bt{display:inline-flex;align-items:center;justify-content:center;
+    gap:8px;background:var(--acento);color:#04100C;font-weight:800;
+    font-size:14.5px;letter-spacing:.2px;padding:11px 20px;border-radius:999px;
+    text-decoration:none;white-space:nowrap}
+  .lp-bt.fantasma{background:transparent;color:var(--texto);
+    border:1px solid var(--borda)}
+  .lp-bt.morto{background:var(--superficie);color:var(--sec);cursor:default;
+    border:1px solid var(--borda)}
+  .lp-bt:hover{filter:brightness(1.07)}
+
+  /* --------- os selos das lojas.
+     Glifo monocromatico de proposito: logo colorido de terceiro, com a
+     cor errada, e' pior do que logo branco. Pro lancamento de verdade,
+     a Apple e o Google dao o selo oficial pronto (com regra de tamanho
+     e de espaco em volta) - ai e' so' trocar o <svg> por um <img>. */
+  .lp-lojas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .lp-loja{display:inline-flex;align-items:center;gap:11px;
+    background:#fff;color:#06100D;border-radius:14px;
+    padding:9px 18px 9px 15px;text-decoration:none;
+    border:1px solid #fff;white-space:nowrap;transition:transform .12s ease}
+  .lp-loja:hover{transform:translateY(-2px)}
+  .lp-loja svg{width:24px;height:24px;flex:0 0 auto}
+  .lp-loja .cols{display:flex;flex-direction:column;line-height:1}
+  .lp-loja .cols small{font-size:9.5px;letter-spacing:1.4px;
+    text-transform:uppercase;opacity:.62;margin-bottom:2px}
+  .lp-loja .cols b{font-family:var(--display);font-weight:800;
+    font-size:21px;letter-spacing:.3px}
+  /* Enquanto o link nao existir: continua selo, perde o branco e ganha
+     o "Em breve" na linha de cima. O texto do nome da loja NAO muda -
+     e' o que faz a pessoa saber onde vai sair. */
+  .lp-loja.morto{background:transparent;color:var(--sec);
+    border-color:var(--borda);cursor:default}
+  .lp-loja.morto:hover{transform:none}
+  .lp-loja.morto svg{opacity:.5}
+
+  .lp-hero{position:relative;overflow:hidden;
+    border-bottom:1px solid var(--borda)}
+  .lp-hero::before{content:"";position:absolute;top:-340px;left:50%;
+    width:900px;height:900px;margin-left:-450px;border-radius:50%;
+    background:radial-gradient(circle,rgba(63,224,176,.17),transparent 62%);
+    pointer-events:none}
+  .lp-hero .lp{position:relative;display:grid;
+    grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+    padding-top:64px;padding-bottom:64px}
+  /* Condensada le' menor no mesmo corpo, entao o tamanho sobe; e o
+     espacamento negativo sai, porque aquele -1.8px fechava a fonte do
+     sistema, que e' larga, e numa condensada ele gruda as letras. */
+  h1.lp-tit{font-family:var(--display);color:#fff;font-size:clamp(38px,6vw,64px);line-height:1.02;
+    letter-spacing:-.4px;margin:0 0 18px;font-weight:800}
+  .lp-tit em{font-style:normal;color:var(--acento)}
+  .lp-sub{font-size:17.5px;line-height:1.55;color:var(--sec);margin:0 0 28px;
+    max-width:30em}
+  .lp-acoes{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:14px}
+  .lp-pe{font-size:13px;color:#5B6B67;margin:0}
+  /* COLUNA, nao linha. Era `display:flex` sem direcao, entao o celular
+     e a dica ficavam LADO A LADO: a dica esticava 626px de altura ao
+     lado do aparelho no desktop e virava uma coluna fina de letras no
+     celular. Foi isso que ele viu de feio. */
+  .lp-bicho{position:relative;display:flex;flex-direction:column;
+    align-items:center}
+  .lp-bicho::before{content:"";position:absolute;top:50%;left:50%;
+    width:118%;aspect-ratio:1;transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(63,224,176,.30),transparent 60%)}
+  .lp-bicho img{position:relative;width:min(300px,78%);height:auto}
+
+  .lp-secao{padding:74px 0;border-bottom:1px solid var(--borda)}
+  .lp-rotulo{color:var(--acento);font-size:12.5px;font-weight:800;
+    letter-spacing:1.4px;text-transform:uppercase;margin:0 0 12px}
+  h2.lp-h2{font-family:var(--display);color:#fff;font-size:clamp(30px,4.1vw,44px);line-height:1.06;
+    letter-spacing:-.3px;margin:0 0 14px;font-weight:800;max-width:24em}
+  .lp-texto{font-size:16.5px;line-height:1.6;color:var(--sec);margin:0;
+    max-width:40em}
+
+  .lp-passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin-top:38px}
+  .lp-passo{background:var(--superficie);border:1px solid var(--borda);
+    border-radius:22px;padding:26px 22px 24px;text-align:center}
+  .lp-passo .cerco{position:relative;display:flex;justify-content:center;
+    margin-bottom:18px}
+  .lp-passo .cerco::before{content:"";position:absolute;top:50%;left:50%;
+    width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle,rgba(63,224,176,.22),transparent 62%)}
+  .lp-passo.off .cerco::before{background:radial-gradient(circle,
+    rgba(255,107,107,.13),transparent 62%)}
+  .lp-passo img{position:relative;width:118px;height:auto}
+  .lp-passo b{display:block;color:#fff;font-size:17px;margin-bottom:7px;
+    letter-spacing:-.3px}
+  .lp-passo p{margin:0;font-size:14.5px;line-height:1.5;color:var(--sec)}
+  /* --------- A TROCA.
+     Era uma faixa com as duas frases emendadas num paragrafo so', e as
+     duas dizem coisas DIFERENTES: uma e' o que acontece quando ela
+     cumpre, a outra e' o que acontece quando ela espera. Agora sao dois
+     cartoes, cada um com o seu numero em destaque. */
+  .lp-troca{display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    margin-top:22px}
+  .lp-troca > div{position:relative;overflow:hidden;
+    background:var(--superficie);border:1px solid var(--borda);
+    border-radius:20px;padding:20px 22px 22px}
+  .lp-troca > div::before{content:"";position:absolute;top:-70px;
+    left:-40px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(63,224,176,.16),transparent 65%);
+    pointer-events:none}
+  .lp-troca .ja::before{background:radial-gradient(circle,
+    rgba(245,179,60,.14),transparent 65%)}
+  .lp-troca .rot{position:relative;font-family:var(--display);
+    font-size:13px;font-weight:700;letter-spacing:2.1px;
+    text-transform:uppercase;color:var(--acento)}
+  .lp-troca .ja .rot{color:var(--ouro)}
+  .lp-troca .val{position:relative;font-family:var(--display);
+    font-size:clamp(30px,4vw,42px);line-height:1;font-weight:800;
+    color:#fff;margin:10px 0 8px}
+  .lp-troca .sub{position:relative;margin:0;font-size:14.5px;
+    line-height:1.5;color:var(--sec)}
+  @media (max-width:700px){.lp-troca{grid-template-columns:1fr}}
+
+  .lp-conta{display:grid;grid-template-columns:auto 1fr;gap:30px;
+    align-items:center;margin-top:34px;background:var(--superficie);
+    border:1px solid var(--borda);border-radius:24px;padding:30px 32px}
+  .lp-numerao{font-family:var(--display);font-size:clamp(66px,10.5vw,122px);
+    line-height:.88;font-weight:800;letter-spacing:-1px;color:var(--acento)}
+  /* tabular pra largura nao dansar enquanto o numero sobe de 0 a 91 */
+  .lp-numerao b{font-weight:800;font-variant-numeric:tabular-nums}
+  /* os outros numeros que contam herdam o estilo de quem os cerca: o
+     <b> esta ali so' pro script achar o alvo */
+  .lp-h2 b,.lp-troca .val b{font-weight:inherit;font-size:inherit;
+    color:inherit;font-variant-numeric:tabular-nums}
+  .lp-numerao span{display:block;font-size:15px;letter-spacing:1.2px;
+    font-weight:800;color:var(--sec);text-transform:uppercase;margin-top:10px}
+
+  .lp-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));
+    gap:11px;margin-top:34px}
+  .lp-hab{background:var(--superficie);border:1px solid var(--borda);
+    border-radius:16px;padding:15px 16px}
+  .lp-hab b{display:block;color:#fff;font-size:15px;letter-spacing:-.2px}
+  .lp-hab span{display:block;color:var(--acento);font-size:13px;
+    font-weight:700;margin-top:4px}
+
+  .lp-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin-top:34px}
+  .lp-cartao{background:var(--superficie);border:1px solid var(--borda);
+    border-radius:22px;padding:26px 24px}
+  .lp-cartao b{display:block;color:#fff;font-size:18.5px;margin-bottom:9px;
+    letter-spacing:-.4px}
+  .lp-cartao p{margin:0;font-size:15px;line-height:1.55;color:var(--sec)}
+
+  /* ===================================================== A JORNADA
+     Sem carta, sem podio e SEM CADEADO: o que ele quis ver era a roupa
+     de cada degrau, e esconder as de cima atras de um cadeado matava
+     justamente isso. Os seis aparecem inteiros; o que a sequencia muda
+     e' QUAL deles esta' aceso. */
+  .jor-fila{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;
+    margin-top:38px}
+  @media(max-width:860px){.jor-fila{grid-template-columns:repeat(3,1fr);
+    gap:22px}}
+  @media(max-width:460px){.jor-fila{grid-template-columns:repeat(2,1fr)}}
+  .jor-item{margin:0;text-align:center;position:relative;padding-top:8px;
+    transition:opacity .5s,transform .5s}
+  /* NINGUEM FICA APAGADO. Ele desceu a pagina duas vezes e continuou
+     sem enxergar a roupa dos 365 dias, que e' justamente a que faz
+     querer chegar la'. Os seis ficam acesos o tempo todo; o realce e'
+     so' um destaque de quem esta' sendo olhado agora. */
+  .jor-item.agora{transform:translateY(-6px)}
+  .jor-item img{width:78%;max-width:104px;margin:0 auto 12px;display:block;
+    transition:filter .5s}
+  .jor-item.agora img{filter:drop-shadow(0 0 22px rgba(63,224,176,.45))}
+  /* NO COMPUTADOR o realce e' o mouse por cima, e isso o CSS resolve
+     sozinho. NO CELULAR nao existe mouse: la' o JS poe .agora em quem
+     estiver no meio da tela enquanto a pessoa rola. */
+  @media (hover:hover) and (pointer:fine){
+    .jor-item{cursor:default}
+    .jor-item:hover{transform:translateY(-6px)}
+    .jor-item:hover img{filter:drop-shadow(0 0 22px rgba(63,224,176,.45))}
+  }
+  .jor-item b{display:block;font-family:var(--display);font-weight:800;
+    font-size:19px;color:#fff;line-height:1}
+
+
+  /* O caminho de Ajustes do atalho. Mesma pele do .lp-hab, so' que em
+     linha unica e com as setas apagadas. */
+  .lp-caminho{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+    margin-top:26px;background:var(--superficie);border:1px solid var(--borda);
+    border-radius:14px;padding:14px 18px;font-size:14.5px;color:var(--texto)}
+  .lp-caminho i{font-style:normal;color:var(--apagado)}
+  .lp-caminho b{color:var(--acento);font-weight:700}
+
+  .lp-marcos{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+  .lp-marco{background:rgba(245,179,60,.09);
+    border:1px solid rgba(245,179,60,.38);border-radius:14px;
+    padding:14px 18px;text-align:center;min-width:92px}
+  .lp-marco b{display:block;color:var(--ouro);font-size:22px;font-weight:800}
+  .lp-marco span{color:#8a7a56;font-size:12.5px}
+
+  .lp-duvidas{margin-top:30px;max-width:46em}
+  .lp-duvidas details{border-bottom:1px solid var(--borda);padding:4px 0}
+  .lp-duvidas summary{cursor:pointer;color:#fff;font-size:16.5px;
+    font-weight:700;padding:16px 0;list-style:none;display:flex;
+    align-items:center;gap:12px;letter-spacing:-.2px}
+  .lp-duvidas summary::-webkit-details-marker{display:none}
+  .lp-duvidas summary::before{content:"+";color:var(--acento);
+    font-size:20px;font-weight:800;width:16px;flex:0 0 auto}
+  .lp-duvidas details[open] summary::before{content:"\2212"}
+  .lp-duvidas p{margin:0 0 18px 28px;font-size:15.5px;line-height:1.6;
+    color:var(--sec)}
+
+  .lp-fim{padding:84px 0;text-align:center;position:relative;
+    overflow:hidden;border-bottom:1px solid var(--borda)}
+  .lp-fim::before{content:"";position:absolute;bottom:-420px;left:50%;
+    width:1000px;height:800px;margin-left:-500px;border-radius:50%;
+    background:radial-gradient(circle,rgba(63,224,176,.15),transparent 60%)}
+  .lp-fim .lp{position:relative}
+  .lp-fim h2{margin-left:auto;margin-right:auto}
+  .lp-fim .lp-texto{margin:0 auto 28px}
+  .lp-fim .lp-acoes,
+  .lp-fim .lp-lojas{justify-content:center}
+
+  .lp-rodape{padding:52px 0 40px}
+  .lp-rodape .lp{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:34px}
+  .lp-rodape h3{color:#fff;font-size:13px;letter-spacing:1.1px;
+    text-transform:uppercase;margin:0 0 14px}
+  .lp-rodape ul{list-style:none;margin:0;padding:0}
+  .lp-rodape li{margin-bottom:9px}
+  .lp-rodape a{color:var(--sec);text-decoration:none;font-size:14.5px}
+  .lp-rodape a:hover{color:#fff}
+  /* O bloco que avisa que vem mais: tracejado e apagado, pra ninguem
+     achar que e' habito que ja da' pra marcar. */
+  .lp-hab.breve{border-style:dashed;opacity:.65}
+  .lp-hab.breve b{color:var(--sec)}
+  .lp-qr{width:104px}
+  .lp-qr svg{width:104px;height:104px;background:#EAF2EF;border-radius:12px;
+    padding:9px;box-sizing:content-box;display:block}
+  .lp-qr p{font-size:12px;color:#5B6B67;margin:10px 0 0;line-height:1.4}
+  .lp-copy{border-top:1px solid var(--borda);margin-top:36px;padding-top:22px;
+    color:#5B6B67;font-size:13px}
+  .lp-docs{text-align:center;padding:58px 0 0}
+  .lp-docs .lp-rotulo{margin-bottom:8px}
+  .lp-docs h2{margin:0 auto;font-size:26px}
+
+  @media (max-width:880px){
+    .lp-topo nav{display:none}
+    .lp-hero .lp{grid-template-columns:1fr;padding-top:44px;
+      padding-bottom:48px}
+    /* O celular vinha ANTES do texto no celular (order:-1). Invertido:
+       no telefone a pessoa le' a promessa e ve' os dois botoes de loja
+       primeiro, e so' depois rola pro aparelho. */
+    .lp-bicho{order:0;margin-top:12px}
+    .lp-passos,.lp-tres{grid-template-columns:1fr}
+    .lp-conta{grid-template-columns:1fr;gap:16px;padding:24px}
+    .lp-secao{padding:56px 0}
+    .lp-rodape .lp{grid-template-columns:1fr 1fr}
+    .lp-qr{grid-column:1/-1;width:auto}
+  }
+
+  /* --------- a maquete do celular, com a Home de verdade reproduzida
+     Nao e' print: e a mesma tela remontada em HTML com as cores e as
+     medidas do app. Quando as capturas de verdade existirem, troque o
+     bloco .lp-fone por um <img src="home.png"> do mesmo tamanho. */
+  /* O APARELHO. Antes era um retangulo arredondado com borda de 9px:
+     lia como "caixa escura", nao como celular. Agora e' um iPhone -
+     moldura de titanio com o reflexo nas quinas, ilha dinamica e os
+     botoes dos dois lados.
+     Tudo em CSS, nenhuma imagem: o GitHub Pages serve um arquivo so', e
+     mockup em PNG pesaria mais do que a pagina inteira. */
+  .lp-aparelho{position:relative;width:312px;padding:10px;
+    border-radius:54px;
+    /* o degrade e' o que da' o metal: claro nas quinas, escuro no meio
+       das laterais, que e' como a luz bate numa borda arredondada */
+    background:linear-gradient(145deg,#6E7D7A 0%,#2C3836 16%,#1A2322 50%,
+      #2C3836 84%,#6E7D7A 100%);
+    box-shadow:0 34px 80px rgba(0,0,0,.65),
+      inset 0 0 0 1px rgba(255,255,255,.14);
+    margin:0 auto}
+  /* os botoes. Ficam ATRAS da moldura (z-index -1) e saem pelas
+     laterais, entao nao precisam de recorte nenhum. */
+  .lp-aparelho i{position:absolute;z-index:-1;border-radius:3px;
+    background:linear-gradient(90deg,#394744,#20292800)}
+  .lp-aparelho .b1{left:-3px;top:96px;width:4px;height:26px}
+  .lp-aparelho .b2{left:-3px;top:140px;width:4px;height:46px}
+  .lp-aparelho .b3{left:-3px;top:198px;width:4px;height:46px}
+  .lp-aparelho .b4{right:-3px;top:160px;width:4px;height:66px;
+    background:linear-gradient(270deg,#394744,#20292800)}
+  .lp-fone{position:relative;width:292px;border-radius:44px;
+    background:var(--fundo);
+    padding:38px 16px 20px;overflow:hidden}
+  /* a ilha dinamica */
+  .lp-fone::before{content:"";position:absolute;top:11px;left:50%;
+    width:86px;height:25px;margin-left:-43px;border-radius:13px;
+    background:#000;z-index:3}
+  .lp-fone .topo{margin-bottom:12px}
+  /* Caixa alta na condensada, igual ao app desde o pac47. E a pilula do
+     fogo SAIU - ele viu no aparelho e pediu pra tirar. */
+  .lp-fone .nome{font-family:var(--display);color:#fff;font-size:21px;
+    font-weight:800;letter-spacing:.2px;line-height:1;
+    text-transform:uppercase}
+  .lp-fone .frase{color:#A8B8B3;font-size:11px;line-height:1.3;
+    margin-top:6px}
+  .lp-fone .bicho{display:flex;justify-content:center;margin:10px 0 2px}
+  .lp-fone .bicho img{width:104px;height:auto}
+  /* O ARCO. 2*pi*44 = 276,46 de volta inteira; o vao de 84 graus deixa
+     o traco em 276 graus, ou seja 212,0 de comprimento. O giro de 138
+     graus poe o comeco do arco na diagonal de baixo a esquerda, como no
+     app. */
+  .lp-fone .anel{position:relative;width:120px;height:120px;
+    display:grid;place-items:center}
+  /* O circulo do SVG comeca a desenhar as 3 horas e anda no sentido
+     horario - o mesmo zero do Canvas do Flutter -, entao o giro de 118
+     graus e' literalmente o `_inicio` do anel_do_dia.dart. */
+  .lp-fone .arco{position:absolute;inset:0;width:100%;height:100%;
+    transform:rotate(118deg)}
+  /* r = (100 - grossura)/2 com grossura 3,4 (3,4% do diametro, a mesma
+     conta do grossuraDe()). Volta = 2*pi*48,3 = 303,5; os 304 graus do
+     arco dao 256,3 e sobram 47,2 de boca. */
+  .lp-fone .arco circle{fill:none;stroke-width:3.4;stroke-linecap:round}
+  .lp-fone .arco .trilho{stroke:#144637;stroke-dasharray:256.3 47.2}
+  /* O ANEL E' SEMPRE VERDE. No app ele nao repete a carga: ele conta
+     quanto do teto do dia ja foi recuperado, e por isso nao fica ouro
+     nem vermelho - quem muda de cor com o estado e' o cartao. */
+  .lp-fone .arco .forte{stroke:var(--acento);
+    transition:stroke-dasharray .45s cubic-bezier(.22,1,.36,1)}
+  /* O canvas precisa da largura em CSS: sem ela ele usa o atributo
+     `width` (208), e o Ion saia com o DOBRO do tamanho, enchendo a tela
+     do celular. */
+  /* 56% do diametro do anel, como o FittedBox do AnelDoDia descreve. */
+  .lp-fone .bicho canvas{display:block;width:67px;height:auto;
+    position:relative;z-index:1}
+  .lp-fone .tempao{font-family:var(--display);text-align:center;color:#fff;
+    font-size:40px;font-weight:800;letter-spacing:.3px;line-height:1;
+    margin-top:6px;transition:color .22s}
+  /* No app o numero embaixo do Ion fica apagado com a bateria vazia
+     (corDoTexto: bat.quaseVazia ? Cores.apagado : Colors.white). */
+  .lp-fone .tempao.apagado{color:var(--apagado)}
+  /* O CARTAO DE ESTADO, com a mesma anatomia do app (_Cartao em
+     home_screen.dart): rotulo em caixa alta com icone, o NUMERO grande
+     quando o estado tem numero, a frase quando nao tem, e a legenda
+     apagada embaixo. Tres degraus centralizados, nao uma linha.
+     A cor vem do corDaCarga do app: verde acima de 40%, ouro entre 15 e
+     40, vermelho abaixo de 15. Era tudo verde aqui, inclusive com os
+     apps trancados. */
+  /* O CARTAO DE VIDRO. Copia do _Cartao do home_screen.dart: a borda e'
+     a NEUTRA (ele tirou a colorida de proposito - "contorno fino
+     colorido e' linguagem de alerta"), e a cor do estado entra como
+     atmosfera, um gradiente dela de 10% no alto ate 1% embaixo por cima
+     da superficie. Raio 22, e nao 14. */
+  .lp-fone .cart{--ce:var(--acento);--ce10:rgba(63,224,176,.10);
+    --ce01:rgba(63,224,176,.012);
+    margin-top:13px;border:1px solid var(--borda);border-radius:22px;
+    background:linear-gradient(180deg,
+      color-mix(in srgb,var(--ce10),var(--superficie)) 0%,
+      color-mix(in srgb,var(--ce01),var(--superficie)) 100%),
+      var(--superficie);
+    padding:13px 14px 15px;text-align:center;
+    min-height:86px;box-sizing:border-box;transition:background .3s}
+  /* carregando TAMBEM e' verde: no app o _CartaoCarregando passa
+     Cores.acento. */
+  .lp-fone .cart.vazia{--ce:var(--perigo);--ce10:rgba(255,138,128,.10);
+    --ce01:rgba(255,138,128,.012)}
+  /* a barra do carregando, que o site nao tinha */
+  .lp-fone .cart .barrinha{height:8px;border-radius:999px;
+    background:#1E2A27;overflow:hidden;margin-top:7px}
+  /* position/z-index EXPLICITOS: a regra ".lp-aparelho i" la' de cima,
+     que desenha os botoes laterais do aparelho, tambem alcancava este
+     <i> (ele esta' dentro do aparelho) e o jogava para position
+     absolute com z-index -1 - ou seja, atras do trilho. Era por isso
+     que a barra parecia sempre vazia. */
+  .lp-fone .cart .barrinha i{display:block;position:static;z-index:auto;
+    height:100%;border-radius:999px;
+    background:var(--ce);width:0;transition:width .4s linear}
+  /* SEM ICONE AO LADO: o app tirou o cadeado porque o Row
+     centralizava os dois juntos e o rotulo saia do eixo do numero. */
+  .lp-fone .cart .r{font-family:var(--display);color:var(--ce);
+    font-size:11px;font-weight:700;letter-spacing:2.2px;line-height:1;
+    text-transform:uppercase}
+  /* O numero grande do cartao, que no app e' o unico que anda sozinho:
+     quanto falta pra bateria ganhar mais um minuto. 4s trancado valem
+     1s de carga, entao a conta vai de 4m00s a 0m00s e recomeca. */
+  .lp-fone .cart .n{font-family:var(--display);color:var(--ce);
+    font-size:22px;font-weight:800;line-height:1;margin-top:6px;
+    font-variant-numeric:tabular-nums}
+  /* A frase entra NO LUGAR do numero, nos estados que nao tem numero. */
+  .lp-fone .cart .f{color:var(--ce);font-size:12px;font-weight:800;
+    line-height:1.2;margin-top:6px}
+  .lp-fone .cart .s{color:var(--apagado);font-size:9px;line-height:1.3;
+    margin-top:5px}
+  .lp-fone .bt{margin-top:14px;height:42px;border-radius:13px;
+    background:var(--acento);color:#04100C;font-family:var(--display);
+    font-size:15px;font-weight:800;letter-spacing:1.8px;
+    text-transform:uppercase;display:flex;align-items:center;
+    justify-content:center;gap:7px;border:1px solid transparent;
+    transition:background .22s,color .22s,border-color .22s}
+  .lp-fone .bt svg{width:15px;height:15px;flex:0 0 auto}
+  /* Com a bateria em zero os apps TRANCAM, e o botao de abrir tranca
+     junto. Antes a maquete mostrava "ABRIR MEUS APPS" verde e
+     convidativo logo embaixo de um numero baixo: o contrario do que o
+     app faz. */
+  .lp-fone .bt.travado{background:transparent;color:#6E7D79;
+    border-color:#2A3431;letter-spacing:1.3px}
+  /* A BARRA DE ABAS e' uma PILULA que flutua, nao uma faixa colada no
+     pe' da tela: no app sao 64 de altura, 18 de margem dos dois lados,
+     canto totalmente redondo e sombra embaixo (_BarraDeAbas). E as duas
+     abas laterais tem icone E rotulo em caixa alta condensada - aqui
+     eram dois quadradinhos cinza sem nada. */
+  .lp-fone .barra{position:relative;display:flex;align-items:center;
+    justify-content:space-around;margin:18px 12px -6px;height:43px;
+    background:var(--superficie);border:1px solid var(--borda);
+    border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .lp-fone .barra .aba{display:flex;flex-direction:column;
+    align-items:center;gap:1.5px;color:var(--apagado);line-height:1}
+  .lp-fone .barra .aba svg{width:14px;height:14px}
+  .lp-fone .barra .aba span{font-family:var(--display);font-size:8px;
+    font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+  .lp-fone .barra .meio{width:41px;height:41px;border-radius:50%;
+    background:var(--acento);box-shadow:0 0 16px rgba(63,224,176,.45);
+    /* no app o circulo sobe 16 acima da pilula de 64; aqui, 11 de 43 */
+    margin-top:-11px;border:3px solid var(--fundo)}
+  @media (max-width:880px){
+    .lp-aparelho{width:280px}
+    .lp-fone{width:260px}
+    /* Aqui, e nao na media query de cima: aquela vem ANTES da regra
+       base de 104px no arquivo e perdia por ordem, com a mesma
+       especificidade. */
+    .lp-fone .bicho canvas{width:96px}
+  }
+</style>
+</head>
+<body>
+<script>
+  /* O app que ja' esta' nas lojas abre esta home com #termos,
+     #privacidade ou #suporte. Esses textos agora tem pagina propria,
+     entao a ancora velha vira um desvio.
+     Fica no COMECO do body de proposito: assim o desvio acontece antes
+     de a home aparecer e piscar na cara de quem so' queria ler os
+     termos. O hashchange cobre o clique em quem ja' esta' na home,
+     onde o navegador nao recarrega nada. */
+  (function () {
+    var onde = {'#termos':'termos.html', '#privacidade':'privacidade.html',
+                '#suporte':'suporte.html'};
+    function desviar() {
+      var p = onde[location.hash];
+      if (p) location.replace(p);
+    }
+    window.addEventListener('hashchange', desviar);
+    desviar();
+  })();
+</script>
+
+<!-- ===================================================================
+     A LANDING PAGE.
+     Estrutura copiada do heatgame.com.br e do fitfolio.com.br, que sao as
+     duas referencias do playbook (Heat Apps: 1 milhao de usuarios;
+     FitFolio: +75 mil downloads). A ordem das secoes e a dos dois sites:
+     cabecalho fixo -> manchete curta com duas lojas -> o mecanismo
+     principal mostrado -> grade de recursos -> por que funciona ->
+     progressao -> prova social -> duvidas -> chamada final -> rodape com
+     QR. O conteudo e' do Blockion.
+
+     PRA LIGAR O QUE AINDA NAO EXISTE: o bloco CONFIG, no fim do arquivo.
+     Enquanto um valor esta vazio, a parte dele nao aparece (botao vira
+     "em breve", secao some). Nada de numero inventado na pagina.
+     =================================================================== -->
+<header class="lp-topo">
+  <div class="lp">
+    <a class="lp-marca" href="#inicio">Blockion</a>
+    <nav>
+      <a href="#bateria">Como funciona</a>
+      <a href="#habitos">Hábitos</a>
+      <a href="#jornada">O Íon</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="suporte.html">Suporte</a>
+    </nav>
+    <a class="lp-bt" href="#baixar">Baixar</a>
+  </div>
+</header>
+
+<section class="lp-hero" id="inicio">
+  <div class="lp">
+    <div>
+      <h1 class="lp-tit">Seus apps ficam trancados.<br>Até você cumprir <em>um hábito</em>.</h1>
+      <p class="lp-sub">Você ganha uma bateria de tempo por dia, e só
+      os apps que te prendem gastam ela.</p>
+      <div class="lp-lojas">
+        <a class="lp-loja" href="#" data-loja="ios"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg><span class="cols"><small data-acao>Baixar na</small><b>App Store</b></span></a>
+        <a class="lp-loja" href="#" data-loja="android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g stroke="#fff" stroke-width=".5" stroke-linejoin="round"><path d="M4 2.5 13 12 4 21.5z" opacity=".55"/><path d="M4 2.5 16.6 9.5 13 12z" opacity=".85"/><path d="M4 21.5 16.6 14.5 13 12z" opacity=".7"/><path d="M16.6 9.5 20.8 11.3a.8.8 0 0 1 0 1.4L16.6 14.5 13 12z" opacity="1"/></g></svg><span class="cols"><small data-acao>Disponível no</small><b>Google Play</b></span></a>
+      </div>
+      <p class="lp-pe" data-prova hidden></p>
+    </div>
+    <div class="lp-bicho">
+      <!-- A tela do app, remontada em HTML com as cores e as medidas do
+           proprio Dart. NAO e' print. Quando as capturas de verdade
+           existirem, troque este bloco inteiro por
+           <img src="home.png" width="292" alt="A tela inicial do Blockion">. -->
+      <div class="lp-aparelho">
+        <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>
+      <div class="lp-fone">
+        <div class="topo">
+          <div class="nome">Olá, Vitor</div>
+          <div class="frase">7 dias. Quem passa do sétimo quase nunca
+          volta atrás.</div>
+        </div>
+        <div class="bicho">
+          <!-- O ARCO DA BATERIA. No app ele e' CustomPaint; aqui e' um
+               SVG atras do canvas, pelo mesmo motivo de o Ion ser canvas:
+               e' texto, comprime, e acompanha a carga sem imagem nova.
+               Vao de 84 graus embaixo, igual ao do app. -->
+          <div class="anel">
+          <svg class="arco" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="trilho" cx="50" cy="50" r="48.3"></circle>
+            <circle class="forte" id="ion-arco" cx="50" cy="50" r="48.3"></circle>
+          </svg>
+          <!-- CANVAS, nao imagem. Sairam dois .webp de 25KB (o quadro
+               aberto e o da piscada) e entrou o desenho de verdade, que
+               e' texto e comprime - e de graca vem a respiracao, o
+               olhar, a palpebra, os Z e o pulinho. -->
+          <canvas id="ion-vivo" width="208" height="260"
+                  aria-label="Íon, o mascote do Blockion"
+                  role="img"></canvas>
+          </div>
+        </div>
+        <div class="tempao" id="ion-tempo">60min</div>
+        <div class="cart" id="ion-cart">
+          <div class="r" id="ion-rotulo"></div>
+          <div class="barrinha" id="ion-barra" hidden><i></i></div>
+          <div class="n" id="ion-num">3m 12s</div>
+          <div class="f" id="ion-frase" hidden></div>
+          <div class="s" id="ion-sub">para ganhar mais 1 minuto</div>
+        </div>
+        <div class="bt" id="ion-abrir">Abrir meus apps</div>
+        <div class="barra">
+          <span class="aba"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 18.5l6-6 4 4L22 6.9l-1.4-1.4-7.1 8.1-4-4L2 17z"/></svg><span>Evolução</span></span>
+          <button class="meio" id="ion-botao" type="button"
+                  aria-label="Cumpri um hábito, recarregar a bateria">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.3 2.5 5.9 13.1a.7.7 0 0 0 .6 1.1h4.2l-1.1 7.1a.5.5 0 0 0 .9.4l7.6-10.8a.7.7 0 0 0-.6-1.1h-4.3l1.1-6.9a.5.5 0 0 0-.9-.4z"/></svg>
+          </button>
+          <span class="aba"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg><span>Ajustes</span></span>
+        </div>
+      </div>
+      </div>
+      <p class="lp-dica">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M13.3 2.5 5.9 13.1a.7.7 0 0 0 .6 1.1h4.2l-1.1 7.1a.5.5 0 0 0 .9.4l7.6-10.8a.7.7 0 0 0-.6-1.1h-4.3l1.1-6.9a.5.5 0 0 0-.9-.4z"/></svg>
+        <span id="ion-dica">Toque no raio</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-secao" id="bateria">
+  <div class="lp">
+    <p class="lp-rotulo">A bateria</p>
+    <h2 class="lp-h2">Uma bateria só, para todos os apps que prendem você.</h2>
+
+
+    <div class="lp-passos">
+      <div class="lp-passo surge">
+        <div class="cerco"><img src="data:image/webp;base64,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" width="440" height="563"
+          alt="Íon cheio"></div>
+        <b>Você escolhe a meta</b>
+        <p>Instagram, TikTok, YouTube, Netflix, o que for o seu caso. Eles
+        passam a dividir uma bateria só, do tamanho que você escolher.</p>
+      </div>
+      <div class="lp-passo surge">
+        <div class="cerco"><img src="data:image/webp;base64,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" width="280" height="358"
+          alt="Íon pela metade"></div>
+        <b>Cada minuto desce o nível</b>
+        <p>Só conta o tempo em que eles estão abertos. Dá pra trancar
+        antes e guardar o resto pra depois: no iPhone, com dois toques
+        atrás do aparelho.</p>
+      </div>
+      <div class="lp-passo off surge">
+        <div class="cerco"><img src="data:image/webp;base64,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" width="280" height="358"
+          alt="Íon dormindo, bateria vazia"></div>
+        <b>Zerou, eles trancam</b>
+        <p>O Íon dorme e os apps param de abrir.</p>
+      </div>
+    </div>
+
+    <div class="lp-troca surge">
+      <div>
+        <div class="rot">Cumpriu um hábito</div>
+        <div class="val">Recarrega na hora</div>
+        <p class="sub">O Íon acorda e a bateria volta de uma vez. É a
+        troca que o app inteiro existe pra fazer.</p>
+      </div>
+      <div class="ja">
+        <div class="rot">Preferiu esperar</div>
+        <div class="val">+<b data-conta="15">15</b> min</div>
+        <p class="sub">Por cada hora com os apps trancados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-secao">
+  <div class="lp">
+    <p class="lp-rotulo">A conta</p>
+    <h2 class="lp-h2">6 horas por dia são 91 dias por ano.</h2>
+    <p class="lp-texto">Três meses inteiros de tela. O Blockion não
+    manda você parar: ele devolve uma parte desse tempo, em troca de
+    hábitos.</p>
+    <div class="lp-conta surge">
+      <div class="lp-numerao"><b data-conta="91">91</b><span>dias por ano</span></div>
+      <p class="lp-texto">No app a conta usa o <b>seu</b> número: o tempo
+      que você disse que gasta, menos a meta que escolheu, vezes 365. Do
+      segundo dia em diante não é mais estimativa, é o seu
+      histórico.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-secao" id="habitos">
+  <div class="lp">
+    <p class="lp-rotulo">A troca</p>
+    <h2 class="lp-h2">Um app. <b data-conta="10">10</b> hábitos.</h2>
+    <p class="lp-texto">Cada um devolve um tanto de bateria e tem
+    limite por dia: beber água dá +10 min e vale quatro vezes, arrumar
+    a cama dá +15 e vale uma.</p>
+    <div class="lp-grade surge">
+      <div class="lp-hab"><b>Flexões</b><span>+20 min</span></div>
+      <div class="lp-hab"><b>Agachamentos</b><span>+20 min</span></div>
+      <div class="lp-hab"><b>Caminhar</b><span>+30 min</span></div>
+      <div class="lp-hab"><b>Sessão de foco</b><span>até +35 min</span></div>
+      <div class="lp-hab"><b>Beber água</b><span>+10 min</span></div>
+      <div class="lp-hab"><b>Arrumar a cama</b><span>+15 min</span></div>
+      <div class="lp-hab"><b>Pôr o lixo pra fora</b><span>+15 min</span></div>
+      <div class="lp-hab"><b>Lavar a louça</b><span>+20 min</span></div>
+      <div class="lp-hab"><b>Comer saudável</b><span>+20 min</span></div>
+      <div class="lp-hab"><b>Arrumar o quarto</b><span>+25 min</span></div>
+      <div class="lp-hab breve"><b>Outros em breve</b><span>&nbsp;</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-secao">
+  <div class="lp">
+    <p class="lp-rotulo">A prova</p>
+    <h2 class="lp-h2">Não dá para mentir para o Íon.</h2>
+    <p class="lp-texto">Você fotografa a prova: a cama arrumada, o prato
+    com fruta, salada ou legume à vista, a pia vazia. Flexão e
+    agachamento o app conta pela câmera, dentro do próprio aparelho.</p>
+  </div>
+</section>
+
+<section class="lp-secao">
+  <div class="lp">
+    <p class="lp-rotulo">Por que funciona</p>
+    <h2 class="lp-h2">Porque o tempo volta por troca, não por botão.</h2>
+    <div class="lp-tres">
+      <div class="lp-cartao">
+        <b>Não tem botão de desligar</b>
+        <p>Bloqueador que você desliga em dois toques não bloqueia nada.
+        Aqui não existe o botão de desligar, existe o hábito.</p>
+      </div>
+      <div class="lp-cartao">
+        <b>A sequência te segura</b>
+        <p>Os dias somam, e você ganha congelamentos para não perder a
+        sequência num dia ruim. O sétimo dia é onde quase todo mundo
+        desiste, e é por isso que ele vale um marco.</p>
+      </div>
+      <div class="lp-cartao">
+        <b>Bloqueio de sistema</b>
+        <p>Tempo de Uso no iPhone, Acessibilidade no Android. Os dois são
+        as APIs oficiais de bloqueio, não um truque por cima da tela.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-secao" id="jornada">
+  <div class="lp">
+    <p class="lp-rotulo">A jornada</p>
+    <h2 class="lp-h2">O seu Íon sobe de degrau.</h2>
+    <p class="lp-texto">Um hábito por dia e a sequência anda. São seis
+    roupas, e você vê todas aqui.</p>
+
+    <div class="jor-fila" id="jor-fila">
+      <figure class="jor-item" data-dias="0">
+        <img src="data:image/webp;base64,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" alt="O Íon com a roupa padrão" loading="lazy">
+        <b>Padrão</b>
+      </figure>
+      <figure class="jor-item" data-dias="7">
+        <img src="data:image/webp;base64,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" alt="O Íon aos 7 dias" loading="lazy">
+        <b>7 dias</b>
+      </figure>
+      <figure class="jor-item" data-dias="30">
+        <img src="data:image/webp;base64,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" alt="O Íon aos 30 dias" loading="lazy">
+        <b>30 dias</b>
+      </figure>
+      <figure class="jor-item" data-dias="60">
+        <img src="data:image/webp;base64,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" alt="O Íon aos 60 dias" loading="lazy">
+        <b>60 dias</b>
+      </figure>
+      <figure class="jor-item" data-dias="100">
+        <img src="data:image/webp;base64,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" alt="O Íon aos 100 dias" loading="lazy">
+        <b>100 dias</b>
+      </figure>
+      <figure class="jor-item" data-dias="365">
+        <img src="data:image/webp;base64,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" alt="O Íon aos 365 dias" loading="lazy">
+        <b>365 dias</b>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="lp-secao" data-insta hidden>
+  <div class="lp">
+    <p class="lp-rotulo">Por dentro</p>
+    <h2 class="lp-h2"><span data-insta-arroba></span></h2>
+    <p class="lp-texto">Hábitos novos, bastidores e o que vem pela
+    frente.</p>
+    <div class="lp-acoes" style="margin-top:26px">
+      <a class="lp-bt fantasma" href="#" data-insta-link>Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="lp-secao" id="duvidas">
+  <div class="lp">
+    <p class="lp-rotulo">Dúvidas</p>
+    <h2 class="lp-h2">Antes de baixar.</h2>
+    <div class="lp-duvidas">
+      <details>
+        <summary>Ele tranca o celular inteiro?</summary>
+        <p>Não. Só os apps que você escolher. Telefone, mensagens, mapa,
+        banco e tudo o mais continuam abrindo normalmente.</p>
+      </details>
+      <details>
+        <summary>E se eu precisar de um app trancado para trabalhar?</summary>
+        <p>Você destranca cumprindo um hábito. Arrumar a cama ou beber
+        água resolve em menos de um minuto. Ou espera: cada hora trancado
+        devolve 15 minutos sozinho.</p>
+      </details>
+      <details>
+        <summary>Dá para trancar sem abrir o app?</summary>
+        <p>No iPhone, sim. O Blockion entrega a ação "Trancar agora" pro
+        sistema, e você escolhe onde quer ela. No toque duplo atrás do
+        aparelho é o mais rápido: dois toques e os apps fecham, sem
+        nenhuma tela aparecer. A mesma ação também entra no Botão de
+        Ação, na Central de Controle, na Tela Bloqueada e na Siri.</p>
+        <div class="lp-caminho">
+          Ajustes <i>&rsaquo;</i> Acessibilidade <i>&rsaquo;</i> Toque
+          <i>&rsaquo;</i> Toque nas Costas <i>&rsaquo;</i> Toque Duplo
+          <i>&rsaquo;</i> <b>Trancar agora</b>
+        </div>
+      </details>
+      <details>
+        <summary>Como vocês conferem a foto do hábito?</summary>
+        <p>A imagem vai por conexão criptografada para um modelo de
+        inteligência artificial, que compara a foto com a tarefa e diz
+        se bate ou não. Ela não é gravada em disco, não treina nada e é descartada
+        assim que a resposta volta. O que fica no seu aparelho é só o
+        resultado.</p>
+      </details>
+      <details>
+        <summary>Dá para burlar?</summary>
+        <p>Dá para desinstalar, como em qualquer app do mundo. O que o
+        Blockion resolve é o impulso de trinta segundos, aquele em que a
+        sua mão abre o Instagram antes de você decidir. Para quem quer
+        sabotar a si mesmo com empenho, nenhum app resolve.</p>
+      </details>
+      <details>
+        <summary>Funciona no Android e no iPhone?</summary>
+        <p>Nos dois. No iPhone usa o Tempo de Uso da Apple, no Android a
+        API de Acessibilidade. No Android o app lê apenas o <b>nome</b> do
+        app que está na frente, para fechar os que você trancou. Nada do
+        que você faz dentro deles é lido, gravado ou transmitido.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="lp-secao" data-avaliacoes hidden>
+  <div class="lp">
+    <p class="lp-rotulo">Quem usa</p>
+    <h2 class="lp-h2">Avaliações reais das lojas.</h2>
+    <p class="lp-texto">Esta seção entra quando as primeiras avaliações
+    chegarem. Nada de depoimento inventado.</p>
+  </div>
+</section>
+
+<section class="lp-fim" id="baixar">
+  <div class="lp">
+    <h2 class="lp-h2">Amanhã cedo você vai pegar o celular.</h2>
+    <p class="lp-texto">Decida agora o que acontece depois disso.</p>
+    <div class="lp-lojas">
+      <a class="lp-loja" href="#" data-loja="ios"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg><span class="cols"><small data-acao>Baixar na</small><b>App Store</b></span></a>
+      <a class="lp-loja" href="#" data-loja="android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g stroke="#fff" stroke-width=".5" stroke-linejoin="round"><path d="M4 2.5 13 12 4 21.5z" opacity=".55"/><path d="M4 2.5 16.6 9.5 13 12z" opacity=".85"/><path d="M4 21.5 16.6 14.5 13 12z" opacity=".7"/><path d="M16.6 9.5 20.8 11.3a.8.8 0 0 1 0 1.4L16.6 14.5 13 12z" opacity="1"/></g></svg><span class="cols"><small data-acao>Disponível no</small><b>Google Play</b></span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="lp-rodape">
+  <div class="lp">
+    <div class="lp-qr">
+      <svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0D1614" d="M0 0h7v1h-7zM9 0h4v1h-4zM14 0h1v1h-1zM16 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM14 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h3v1h-3zM15 3h3v1h-3zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h3v1h-3zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h5v1h-5zM16 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM12 7h1v1h-1zM14 7h3v1h-3zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h2v1h-2zM13 8h2v1h-2zM17 8h2v1h-2zM20 8h3v1h-3zM25 8h3v1h-3zM0 9h1v1h-1zM4 9h1v1h-1zM8 9h2v1h-2zM12 9h4v1h-4zM17 9h3v1h-3zM21 9h1v1h-1zM23 9h2v1h-2zM26 9h2v1h-2zM1 10h2v1h-2zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM15 10h3v1h-3zM20 10h2v1h-2zM23 10h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM18 11h1v1h-1zM22 11h2v1h-2zM25 11h1v1h-1zM1 12h2v1h-2zM6 12h3v1h-3zM10 12h1v1h-1zM16 12h1v1h-1zM20 12h4v1h-4zM28 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h2v1h-2zM10 13h3v1h-3zM14 13h11v1h-11zM27 13h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h3v1h-3zM18 14h1v1h-1zM20 14h1v1h-1zM24 14h3v1h-3zM0 15h2v1h-2zM3 15h1v1h-1zM7 15h3v1h-3zM14 15h3v1h-3zM19 15h1v1h-1zM21 15h4v1h-4zM26 15h1v1h-1zM28 15h1v1h-1zM0 16h2v1h-2zM3 16h1v1h-1zM5 16h2v1h-2zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h3v1h-3zM17 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM2 17h1v1h-1zM8 17h1v1h-1zM10 17h2v1h-2zM15 17h10v1h-10zM26 17h3v1h-3zM0 18h4v1h-4zM5 18h3v1h-3zM10 18h4v1h-4zM15 18h1v1h-1zM19 18h4v1h-4zM24 18h2v1h-2zM28 18h1v1h-1zM0 19h1v1h-1zM2 19h3v1h-3zM12 19h1v1h-1zM14 19h2v1h-2zM19 19h2v1h-2zM22 19h1v1h-1zM0 20h1v1h-1zM5 20h2v1h-2zM9 20h5v1h-5zM15 20h1v1h-1zM17 20h8v1h-8zM26 20h3v1h-3zM8 21h1v1h-1zM11 21h5v1h-5zM17 21h2v1h-2zM20 21h1v1h-1zM24 21h2v1h-2zM0 22h7v1h-7zM11 22h7v1h-7zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM12 23h1v1h-1zM14 23h3v1h-3zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h6v1h-6zM16 24h1v1h-1zM19 24h7v1h-7zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h2v1h-2zM12 25h2v1h-2zM15 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM25 25h2v1h-2zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM13 26h3v1h-3zM17 26h2v1h-2zM22 26h6v1h-6zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h2v1h-2zM13 27h1v1h-1zM18 27h2v1h-2zM21 27h2v1h-2zM25 27h2v1h-2zM28 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h3v1h-3zM17 28h1v1h-1zM23 28h4v1h-4z"/></svg>
+      <p>Aponte a câmera e abra esta página no celular.</p>
+    </div>
+    <div>
+      <h3>O app</h3>
+      <ul>
+        <li><a href="#bateria">Como funciona</a></li>
+        <li><a href="#habitos">Hábitos</a></li>
+        <li><a href="#jornada">O Íon</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="termos.html">Termos de uso</a></li>
+        <li><a href="privacidade.html">Política de privacidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <ul>
+        <li><a href="suporte.html">Suporte</a></li>
+        <li><a href="mailto:contatoblockion@gmail.com">contatoblockion@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="lp-copy lp" style="grid-column:1/-1;padding:22px 0 0">
+      © 2026 Blockion. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+
+<!-- Termos, privacidade e suporte agora moram em /termos/,
+     /privacidade/ e /suporte/. O app que ja' esta' nas lojas abre este
+     endereco com ancora (#termos etc), entao o script la' embaixo
+     entende a ancora e manda pra pagina certa - e o rodape tem os tres
+     links de verdade, caso o script nao rode. -->
+
+<script>
+  /* =================================================================
+     O QUE AINDA NAO EXISTE MORA AQUI, e em nenhum outro lugar.
+
+     Enquanto um valor esta' vazio, a parte dele NAO aparece na pagina:
+     os botoes das lojas viram "Em breve" sem link, e as secoes de
+     Instagram e de avaliacoes somem. E de proposito - pagina de app
+     novo com numero inventado e o jeito mais rapido de perder quem
+     chegou pelo TikTok.
+
+     Pra ligar, preencha a linha e suba o arquivo. Mais nada.
+     ================================================================= */
+  var CONFIG = {
+    // Os dois links JA sao os definitivos. Enquanto o app nao estiver
+    // publicado eles dao pagina de erro na loja - e' o preco de ter o
+    // selo clicavel desde agora, e foi escolha dele. Pra voltar ao "Em
+    // breve" sem link, deixe a linha vazia.
+    ios: 'https://apps.apple.com/br/app/id6815053758',
+    android: 'https://play.google.com/store/apps/details?id=com.vitor.screentime',
+    // O @ do Instagram, sem a arroba. Vazio = a secao nao aparece.
+    instagram: 'blockion.app',
+    // A frase de prova social, quando houver numero de verdade.
+    // Ex.: '4,8 na App Store  ·  +10 mil downloads'
+    prova: ''
+  };
+
+  /* --------- OS NUMEROS QUE CONTAM.
+     Igual ao app: o numero sobe de 0 ate o valor quando ele aparece na
+     tela, em meio segundo. Conta UMA vez por elemento - numero que
+     reinicia a cada rolagem viraja enfeite, e enfeite que se repete
+     irrita.
+     Sem IntersectionObserver (navegador velho) ou com "menos
+     movimento" ligado no sistema, o numero ja aparece pronto. */
+  /* --------- A ENTRADA DOS BLOCOS.
+     Uma vez so' por bloco (`unobserve` na hora): bloco que reaparece a
+     cada rolagem transforma a pagina num carrossel. */
+  (function () {
+    var blocos = document.querySelectorAll('.surge');
+    if (!blocos.length) return;
+    var parado = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (parado || !('IntersectionObserver' in window)) {
+      for (var i = 0; i < blocos.length; i++) blocos[i].classList.add('dentro');
+      return;
+    }
+    var olho = new IntersectionObserver(function (itens) {
+      for (var i = 0; i < itens.length; i++) {
+        if (!itens[i].isIntersecting) continue;
+        var el = itens[i].target;
+        olho.unobserve(el);
+        // escada de 70ms entre os vizinhos: tres cartoes aparecendo no
+        // mesmo instante leem como um bloco so'
+        var vizinhos = el.parentNode
+          ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+        setTimeout(function (x) {
+          return function () { x.classList.add('dentro'); };
+        }(el), Math.min(vizinhos, 4) * 70);
+      }
+    }, { threshold: 0.18 });
+    for (var j = 0; j < blocos.length; j++) olho.observe(blocos[j]);
+  })();
+
+  (function () {
+    var alvos = document.querySelectorAll('[data-conta]');
+    if (!alvos.length) return;
+    var parado = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (parado || !('IntersectionObserver' in window)) return;
+
+    function contar(el) {
+      var fim = parseInt(el.getAttribute('data-conta'), 10);
+      if (!fim) return;
+      var inicio = null, dura = 620;
+      el.textContent = '0';
+      function quadro(agora) {
+        if (inicio === null) inicio = agora;
+        var t = Math.min(1, (agora - inicio) / dura);
+        // desacelera no fim: o numero chega no valor e assenta, em vez
+        // de parar seco no meio da subida
+        var suave = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(fim * suave));
+        if (t < 1) requestAnimationFrame(quadro);
+        else el.textContent = String(fim);
+      }
+      requestAnimationFrame(quadro);
+    }
+
+    var olho = new IntersectionObserver(function (itens) {
+      for (var i = 0; i < itens.length; i++) {
+        if (!itens[i].isIntersecting) continue;
+        olho.unobserve(itens[i].target);
+        contar(itens[i].target);
+      }
+    }, { threshold: 0.6 });
+    for (var i = 0; i < alvos.length; i++) olho.observe(alvos[i]);
+  })();
+
+  (function () {
+    var lojas = document.querySelectorAll('[data-loja]');
+    for (var i = 0; i < lojas.length; i++) {
+      var a = lojas[i];
+      var url = CONFIG[a.dataset.loja];
+      if (url) {
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      } else {
+        // Troca SO' a linha de cima. Antes isto fazia
+        // `a.textContent = 'Em breve'`, que apagaria o <svg> do logo e o
+        // nome da loja junto - o selo virava um texto solto.
+        a.href = '#inicio';
+        a.classList.add('morto');
+        var acao = a.querySelector('[data-acao]');
+        if (acao) { acao.textContent = 'Em breve na'; }
+      }
+    }
+    var prova = document.querySelector('[data-prova]');
+    if (prova && CONFIG.prova) { prova.textContent = CONFIG.prova; prova.hidden = false; }
+    if (CONFIG.instagram) {
+      var sec = document.querySelector('[data-insta]');
+      var arroba = document.querySelector('[data-insta-arroba]');
+      var link = document.querySelector('[data-insta-link]');
+      if (sec) sec.hidden = false;
+      if (arroba) arroba.textContent = '@' + CONFIG.instagram;
+      if (link) {
+        link.href = 'https://instagram.com/' + CONFIG.instagram;
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+    }
+  })();
+</script>
+
+<script>
+/* =====================================================================
+   O DESENHO DO ION, o mesmo do app.
+   Traducao fiel do _IonPainter de lib/core/mascote/ion.dart. Nao e' uma
+   imitacao: e' o arquivo que tambem gera os PNG das lojas e do site.
+   ===================================================================== */
+(function () {
+// Traducao fiel do _IonPainter do ion.dart para canvas 2D.
+// Quadro do Dart: 200 x 250. Corpo em (16,62) 168x176 r44.
+const C = {
+  fundo:        '#060B0A',
+  acento:       '#3FE0B0',
+  acentoFundo:  '#15735A',
+  pedraClara:   '#2A3431',
+  pedraEscura:  '#151D1B',
+  olhoMorto:    '#5B6B67',
+};
+const Q_LARG = 200, Q_ALT = 250;
+const BX = 16, BY = 62, BW = 168, BH = 176, RAIO = 44;
+const MEIO = Q_LARG / 2;
+const BICO_LARG = 40, BICO_ALT = 24, BICO_Y = 40;
+const OLHO_Y = 150, VAO = 22;
+// os quatro tamanhos do olho, iguais aos do ion.dart
+const OLHO_LARG_ABERTO = 22, OLHO_LARG_FECHADO = 56;
+const OLHO_ALT_ABERTO = 52, OLHO_ALT_FECHADO = 6;
+
+function rrect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+// desenha o Ion no sistema de coordenadas 200x250. f = carga (0..1)
+// `kForcado`: usado SO' pra gerar o quadro da piscada. No app a piscada
+// e' animacao; aqui ela e' um segundo arquivo que o CSS cruza com o
+// primeiro, porque a pagina nao tem canvas nenhum e inteirar o desenho
+// pesaria mais do que duas imagens.
+function ion(ctx, f, comLuzNaTesta, kForcado, anim) {
+  const A = anim || {};
+  // Os Z ficam FORA da escala do corpo: eles sao fumaca saindo dele, nao
+  // parte dele, e crescer junto com a respiracao faria os dois parecerem
+  // a mesma peca. Entao vao antes de tudo, atras.
+  if (A.sono !== undefined && A.sono >= 0) zDoSono(ctx, A.sono);
+  // A respiracao: 1,2% de escala, senoide completa, em volta do centro
+  // do corpo. Amplitude pequena de proposito: acima de uns 2% para de
+  // ser respiracao e vira pulsacao de alerta.
+  if (A.respiro) {
+    const r = 1 + 0.012 * Math.sin(A.respiro * 2 * Math.PI);
+    ctx.translate(MEIO, BY + BH / 2); ctx.scale(r, r);
+    ctx.translate(-MEIO, -(BY + BH / 2));
+  }
+  // O pulinho da comemoracao vale pro desenho inteiro.
+  if (A.festa) {
+    const s = 1 + 0.04 * A.festa;
+    ctx.translate(MEIO, BY + BH / 2); ctx.scale(s, s);
+    ctx.translate(-MEIO, -(BY + BH / 2));
+    ctx.translate(0, -9 * A.festa);
+  }
+  // sombra de contato
+  ctx.save();
+  ctx.filter = 'blur(9px)';
+  ctx.fillStyle = 'rgba(0,0,0,0.38)';
+  ctx.beginPath();
+  ctx.ellipse(MEIO, 240, 46, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // brilho de fora. RADIAL, e nao o corpo borrado: um rrect com blur
+  // guarda os proprios cantos e desenha um quadrado claro atras do
+  // Ion - foi isso que ele viu como "fundo meio quadrado". Circulo
+  // nao tem canto nenhum pra vazar.
+  ctx.save();
+  const gy = BY + BH / 2;
+  const raioLuz = Math.max(BW, BH) * (0.62 + 0.16 * f);
+  let luz = ctx.createRadialGradient(MEIO, gy, Math.min(BW, BH) * 0.30,
+                                     MEIO, gy, raioLuz);
+  luz.addColorStop(0, `rgba(63,224,176,${0.10 + 0.22 * f})`);
+  luz.addColorStop(0.55, `rgba(63,224,176,${0.05 + 0.11 * f})`);
+  luz.addColorStop(1, 'rgba(63,224,176,0)');
+  ctx.fillStyle = luz;
+  ctx.fillRect(0, 0, Q_LARG, Q_ALT);
+  ctx.restore();
+
+  // bico
+  ctx.fillStyle = C.pedraClara;
+  rrect(ctx, MEIO - BICO_LARG / 2, BICO_Y, BICO_LARG, BICO_ALT, 10);
+  ctx.fill();
+
+  // corpo
+  let g = ctx.createLinearGradient(BX, BY, BX + BW * 0.4, BY + BH);
+  g.addColorStop(0, C.pedraClara);
+  g.addColorStop(1, C.pedraEscura);
+  ctx.fillStyle = g;
+  rrect(ctx, BX, BY, BW, BH, RAIO);
+  ctx.fill();
+
+  // recheio, recortado pelo corpo
+  ctx.save();
+  rrect(ctx, BX, BY, BW, BH, RAIO);
+  ctx.clip();
+
+  const topo = BY + BH - BH * f;
+  if (f > 0.001) {
+    g = ctx.createLinearGradient(0, BY + BH, 0, topo);
+    g.addColorStop(0, 'rgba(21,115,90,0.93)');
+    g.addColorStop(1, 'rgba(63,224,176,0.93)');
+    ctx.fillStyle = g;
+    ctx.fillRect(BX, topo, BW, BH * f);
+
+    // a carga acende a casca por dentro
+    const alt = Math.min(52 * Math.min(1, f * 3), topo - BY);
+    if (alt > 0.5) {
+      g = ctx.createLinearGradient(0, topo, 0, topo - alt);
+      g.addColorStop(0, 'rgba(63,224,176,0.32)');
+      g.addColorStop(1, 'rgba(63,224,176,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(BX, topo - alt, BW, alt);
+    }
+  }
+
+  // canto escuro
+  const cx = BX + BW / 2, cy = BY + BH / 2 - 0.16 * BH / 2;
+  const rr = 0.82 * Math.min(BW, BH);
+  g = ctx.createRadialGradient(cx, cy, rr * 0.45, cx, cy, rr);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,0.5)');
+  ctx.fillStyle = g;
+  ctx.fillRect(BX, BY, BW, BH);
+
+  // A "luz principal": elipse branca borrada em (62,104). Saiu do icone
+  // e agora saiu do app tambem - vira mancha na testa. Fica atras deste
+  // parametro so' pra conseguir montar o antes/depois.
+  if (comLuzNaTesta) {
+    ctx.save();
+    ctx.filter = 'blur(11px)';
+    ctx.fillStyle = 'rgba(255,255,255,0.13)';
+    ctx.beginPath();
+    ctx.ellipse(62, 104, 40, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // acabamento: luz difusa
+  ctx.save();
+  rrect(ctx, BX, BY, BW, BH, RAIO);
+  ctx.clip();
+  const dx = BX + BW / 2 + (-0.4) * BW / 2;
+  const dy = BY + BH / 2 + (-0.72) * BH / 2;
+  g = ctx.createRadialGradient(dx, dy, 0, dx, dy, 0.85 * Math.min(BW, BH));
+  g.addColorStop(0, 'rgba(255,255,255,0.0578)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(BX, BY, BW, BH);
+  ctx.restore();
+
+  // fio de luz no alto
+  g = ctx.createLinearGradient(0, BY + 1, 0, BY + BH - 1);
+  g.addColorStop(0, 'rgba(255,255,255,0.34)');
+  g.addColorStop(0.38, 'rgba(255,255,255,0.05)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.strokeStyle = g;
+  ctx.lineWidth = 2.5;
+  rrect(ctx, BX + 1, BY + 1, BW - 2, BH - 2, RAIO - 1);
+  ctx.stroke();
+
+  // OS OLHOS, com a palpebra. Traducao fiel do _olhos do ion.dart.
+  //
+  // A versao anterior desenhava sempre o olho ABERTO, qualquer que fosse
+  // a carga - e foi isso que ele viu errado no site: os tres Ions do
+  // bloco "A bateria" apareciam com o olho arregalado, inclusive o que
+  // esta' dormindo.
+  //
+  // Agora: conforme a carga cai, o olho ENCOLHE em altura, ESTICA pros
+  // lados e DESCE ate 7 unidades. Descer e' o que faz a fresta sobrar
+  // embaixo, que e' onde ela fica num olho de sono de verdade; so'
+  // encolher leria como persiana fechando no meio do olho.
+  let k = (kForcado === undefined || kForcado === null)
+    ? aberturaDaCarga(f)
+    : kForcado;
+  // A piscada MULTIPLICA a abertura, nao sobrescreve: e' o que faz quem
+  // esta com a bateria baixa piscar com o olho ja meio fechado, em vez
+  // de arregalar pra piscar.
+  if (A.piscada > 0.0001 && A.piscada < 1) {
+    const v = A.piscada < 0.45
+      ? 1 - (A.piscada / 0.45)
+      : (A.piscada - 0.45) / 0.55;
+    k *= Math.max(0.04, v);
+  }
+  const escalaOlho = 1 + 0.4 * (A.festa || 0);
+  const larg = OLHO_LARG_ABERTO +
+    (OLHO_LARG_FECHADO - OLHO_LARG_ABERTO) * (1 - k);
+  const alt = (OLHO_ALT_FECHADO +
+    (OLHO_ALT_ABERTO - OLHO_ALT_FECHADO) * k) * escalaOlho;
+  const vao = VAO * k;
+  const r = Math.min(larg, alt) / 2;
+  const sonolencia = Math.max(0, Math.min(1, 1 - k));
+  const y = OLHO_Y - alt / 2 + 7 * sonolencia;
+  // com o olho quase selado a cor esfria: branco vivo num olho fechado
+  // le' como luz acesa, e o que a gente quer dizer e' "apagou"
+  ctx.fillStyle = k < 0.12
+    ? mistura('#FFFFFF', C.olhoMorto, (0.12 - k) / 0.12)
+    : '#FFFFFF';
+  // Olhar pro lado so' vale com o olho aberto: num olho selado a linha
+  // deslizaria pra fora do corpo.
+  const desvio = (A.olhadaDx || 0) * 9 * k;
+  rrect(ctx, MEIO - vao - larg + desvio, y, larg, alt, r);
+  ctx.fill();
+  rrect(ctx, MEIO + vao + desvio, y, larg, alt, r);
+  ctx.fill();
+}
+
+// Os tres Z que sobem quando ele dorme.
+function zDoSono(ctx, sono) {
+  for (let i = 0; i < 3; i++) {
+    const t = (sono + i / 3) % 1;
+    const cx = 138 + 46 * t, cy = 58 - 48 * t, tam = 8 + 7 * t;
+    const op = t < 0.14 ? t / 0.14 : (t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4);
+    const m = tam / 2;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.12);
+    ctx.strokeStyle = 'rgba(255,255,255,' +
+      (0.58 * Math.max(0, Math.min(1, op))) + ')';
+    ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-m, -m); ctx.lineTo(m, -m); ctx.lineTo(-m, m); ctx.lineTo(m, m);
+    ctx.stroke(); ctx.restore();
+  }
+}
+
+/// A mesma escada do _aberturaDaCarga do Dart. Nao e' linear de
+/// proposito: entre 55% e 100% o olho fica igual (ninguem repara), e a
+/// queda toda acontece nos ultimos 30%, que e' quando importa avisar.
+function aberturaDaCarga(f) {
+  if (f <= 0.004) return 0;
+  if (f < 0.10) return (f / 0.10) * 0.55;
+  if (f < 0.30) return 0.55 + ((f - 0.10) / 0.20) * 0.25;
+  if (f < 0.55) return 0.80;
+  return 1;
+}
+
+function mistura(a, b, t) {
+  const n = (c) => [1, 3, 5].map((i) => parseInt(c.substr(i, 2), 16));
+  const [r1, g1, b1] = n(a), [r2, g2, b2] = n(b);
+  const m = (x, y) => Math.round(x + (y - x) * t);
+  return `rgb(${m(r1, r2)},${m(g1, g2)},${m(b1, b2)})`;
+}
+
+  window.__ion = ion;
+  window.__ionQuadro = { larg: Q_LARG, alt: Q_ALT };
+})();
+</script>
+
+<script>
+/* =====================================================================
+   O ION VIVO, no celular do topo.
+
+   Antes era uma imagem com uma segunda imagem piscando por cima. Trocar
+   por canvas ficou MAIS LEVE, nao mais pesado: sairam dois .webp de
+   25KB (o quadro aberto e o quadro da piscada) e entrou isto, que e'
+   texto e comprime. E de graca vem tudo o que a imagem nao fazia: a
+   respiracao, o olhar pros lados, a palpebra descendo com a carga, os Z
+   do sono, o pulinho da comemoracao e a bateria subindo.
+
+   As contas sao as MESMAS do app (lib/core/mascote/ion.dart), nao uma
+   imitacao: o desenho saiu do mesmo arquivo que gera os PNG do site.
+   ===================================================================== */
+(function () {
+  var cv = document.getElementById('ion-vivo');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var parado = window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- o estado que o desenho le'
+     A maquete comecava em 0.34 da meta, que dava 51min na tela. O 51
+     nao queria dizer nada: era um numero escolhido pra parecer "no
+     meio". Agora a bateria tem os TRES degraus que o app tem de
+     verdade - vazia, carregando, cheia - e cada toque no raio anda um
+     degrau, invertendo o sentido nas pontas, como uma mare:
+     1h -> cheia -> 1h -> zero (os apps trancam) -> 1h -> cheia ... */
+  var META_MIN = 150;                       // 2h30, a meta do exemplo
+  var DEGRAUS = [0, 60 / META_MIN, 1];      // zero, 1h, meta cheia
+  var NIVEL = 1;                            // abre em 1h
+  var SENTIDO = 1;                          // e o primeiro toque sobe
+  var alvo = DEGRAUS[NIVEL];   // pra onde a carga esta indo
+  var carga = alvo;            // onde ela esta agora
+  var festa = 0;
+  var piscada = 0;
+  var olhada = 0;
+  var respiro = 0;
+  var sono = -1;
+
+  /* ---- os relogios de cada movimento, em milissegundos */
+  var t0 = null;
+  var proximaPiscada = 2600;
+  var proximaOlhada = 7200;
+  var festaEm = -1;
+  var piscaEm = -1;
+  var olhaEm = -1;
+
+  /* O easeOutBack do Flutter, que e' o que da' o "passou um tiquinho e
+     voltou" do pulinho. Sem ele o salto parece solavanco. */
+  function easeOutBack(t) {
+    var c = 1.70158 + 1;
+    return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
+  }
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  /* A mesma sequencia do _festaSalto do Dart: sobe rapido com elastico
+     (36% do tempo) e desce devagar (64%). */
+  function salto(t) {
+    if (t < 0.36) return easeOutBack(t / 0.36);
+    return 1 - easeInOutCubic((t - 0.36) / 0.64);
+  }
+
+  /* E a do _olhadaDx: vai, para, volta pro outro lado, para, volta ao
+     centro. Olhar que vai e volta direto parece tique nervoso. */
+  function olhar(t) {
+    if (t < 0.24) return easeInOutCubic(t / 0.24);
+    if (t < 0.40) return 1;
+    if (t < 0.68) return 1 - 2 * easeInOutCubic((t - 0.40) / 0.28);
+    if (t < 0.80) return -1;
+    return -1 + easeInOutCubic((t - 0.80) / 0.20);
+  }
+
+  function desenhar() {
+    var L = window.__ionQuadro.larg, A = window.__ionQuadro.alt;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var larguraCss = cv.clientWidth || 104;
+    var alturaCss = Math.round(larguraCss * (A / L));
+    if (cv.width !== Math.round(larguraCss * dpr)) {
+      cv.width = Math.round(larguraCss * dpr);
+      cv.height = Math.round(alturaCss * dpr);
+      cv.style.height = alturaCss + 'px';
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    var e = cv.width / L;
+    ctx.save();
+    ctx.scale(e, e);
+    window.__ion(ctx, carga, false, null, {
+      respiro: respiro, festa: festa, piscada: piscada,
+      olhadaDx: olhada, sono: sono
+    });
+    ctx.restore();
+    arco();
+  }
+
+  /* O ARCO SAI DA MESMA `carga` DO BICHO, e nao de um temporizador
+     proprio: dois relogios separados acabam com o liquido num nivel e o
+     arco noutro. */
+  /* O ANEL NAO E' A CARGA. No anel_do_dia.dart ele conta quanto do teto
+     de hoje ja foi recuperado - por isso ele SOBE quando um habito
+     entra e NUNCA desce quando o tempo e' gasto. Aqui e' igual: o
+     toque no raio empurra o anel, usar os apps nao mexe nele. */
+  var alvoArco = document.getElementById('ion-arco');
+  var ARCO = 256.3;     // 304 graus de 2*pi*48,3 = 303,5
+  /* CHEIO, e fixo. Esta e' a maquete da tela de topo, nao um
+     simulador do dia: anel pela metade ali le como app pela metade. */
+  var doDia = 1;
+  function arco() {
+    if (!alvoArco) return;
+    var f = Math.max(0, Math.min(1, doDia));
+    alvoArco.setAttribute('stroke-dasharray',
+      (ARCO * f).toFixed(1) + ' ' + (303.5 - ARCO * f).toFixed(1));
+  }
+
+  /* O numero grande embaixo do bicho acompanha a carga: no app os dois
+     saem da MESMA animacao, senao o relogio pula pro valor final
+     enquanto o liquido ainda esta subindo. */
+  var alvoTexto = document.getElementById('ion-tempo');
+  /* Abaixo de duas horas a maquete escreve em minutos ("60min"), nao em
+     hora. Na landing o numero grande e' argumento, e "60" le' maior que
+     "1h"; de 2h pra cima vira hora, senao "150min" nao diz nada. O app
+     em si escreve "1h" - aqui e' cartaz, nao tela de produto. */
+  function formatar(min) {
+    var n = Math.round(min);
+    if (n < 120) return n + 'min';
+    var h = Math.floor(n / 60), m = n % 60;
+    return m === 0 ? h + 'h' : h + 'h ' + m + 'min';
+  }
+  /* O cartao de estado acompanha a carga, como no app: dizer "bateria
+     cheia" com um numero baixo na tela era a maquete se contradizendo. */
+  var alvoRotulo = document.getElementById('ion-rotulo');
+  var alvoFrase = document.getElementById('ion-frase');
+  var alvoCart = document.getElementById('ion-cart');
+  var alvoBarra = document.getElementById('ion-barra');
+  var alvoAbrir = document.getElementById('ion-abrir');
+  var alvoNum = document.getElementById('ion-num');
+  var alvoSub = document.getElementById('ion-sub');
+  var CADEADO = '<svg viewBox="0 0 24 24" fill="currentColor"'
+    + ' aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2'
+    + ' 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0'
+    + ' 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>';
+  var PILHA = '<svg viewBox="0 0 24 24" fill="currentColor"'
+    + ' aria-hidden="true"><path d="M15.7 4H14V2h-4v2H8.3C7.6 4 7 4.6 7'
+    + ' 5.3v15.4C7 21.4 7.6 22 8.3 22h7.4c.7 0 1.3-.6 1.3-1.3V5.3C17'
+    + ' 4.6 16.4 4 15.7 4z"/></svg>';
+  /* Os tres estados com os textos do app (_Estado em home_screen.dart)
+     e a mesma anatomia: icone + rotulo, depois o NUMERO ou a frase, e a
+     legenda apagada. Antes era um raio de emoji e tres frases
+     inventadas, todas verdes.
+     O unico corte e' na legenda do trancado, que no app diz "cumpra um
+     habito LA EMBAIXO": aqui nao ha lista de habitos embaixo, e a parte
+     do "ou espere, cada 1h devolve 15 min" ja esta na pagina. */
+  var ESTADOS = {
+    cheia: { cls: '',      rot: 'Bateria cheia',
+             num: null,    frase: 'O tempo é seu. Use sem culpa.',
+             sub: null,    barra: false },
+    meio:  { cls: '',      rot: 'Carregando',
+             num: true,    frase: null,
+             sub: null,    barra: true },
+    vazia: { cls: 'vazia', rot: 'Trancado',
+             num: null,    frase: 'Cumpra um hábito pra abrir seus apps.',
+             sub: 'Ou espere: 1h trancado devolve 15 min.',
+             barra: false }
+  };
+  /* O cartao CARREGANDO do app deixou de ser relogio DESCENDO e virou
+     META SUBINDO (pac74, ideia dele): o numero anda de 0:00 ate 4:00,
+     que e' quanto tempo trancado custa mais um minuto de bateria.
+     Descendo ninguem entendia o que o numero queria dizer. Aqui ele
+     anda igual ao do app. */
+  /* COMECA QUASE NO FIM do ciclo, e nao no comeco. O ciclo e' de 4
+     minutos de verdade (4s trancado valem 1s de carga), entao abrindo
+     em zero a barrinha ficava parada perto do nada pelo tempo inteiro
+     que alguem passa nesta pagina. Em 186 ela ja esta' em 77%, o numero
+     desce na frente da pessoa e o minuto entra em menos de um minuto -
+     sem acelerar o relogio, que seria mentir sobre o ritmo do app. */
+  var passouSeg = 186;
+  var ultimoSeg = 0;
+  /* "+1 min em 0:19", igual ao homeMaisUmEm do .arb. Antes aqui saia
+     "0:13 / 4:00", que nao existe em tela nenhuma do app. */
+  function relogio() {
+    var falta = 240 - passouSeg;
+    if (falta < 0) falta = 0;
+    var m = Math.floor(falta / 60), sg = falta % 60;
+    return '+1 min em ' + m + ':' + (sg < 10 ? '0' : '') + sg;
+  }
+  function escrever() {
+    var vazia = carga <= 0.004;
+    if (alvoTexto) {
+      alvoTexto.textContent = formatar(carga * META_MIN);
+      alvoTexto.classList.toggle('apagado', vazia);
+    }
+    var e = carga >= 0.999 ? ESTADOS.cheia : (vazia ? ESTADOS.vazia : ESTADOS.meio);
+    if (alvoRotulo) alvoRotulo.textContent = e.rot;
+    if (alvoCart) alvoCart.className = 'cart' + (e.cls ? ' ' + e.cls : '');
+    if (alvoBarra) {
+      alvoBarra.hidden = !e.barra;
+      var tr = alvoBarra.querySelector('i');
+      if (e.barra && tr) tr.style.width =
+        Math.min(100, passouSeg / 240 * 100) + '%';
+    }
+    if (alvoNum) {
+      alvoNum.hidden = !e.num;
+      if (e.num) alvoNum.textContent = relogio();
+    }
+    if (alvoFrase) {
+      alvoFrase.hidden = !e.frase;
+      if (e.frase) alvoFrase.textContent = e.frase;
+    }
+    if (alvoSub) {
+      alvoSub.hidden = !e.sub;
+      if (e.sub) alvoSub.textContent = e.sub;
+    }
+    if (alvoAbrir) {
+      alvoAbrir.classList.toggle('travado', vazia);
+      alvoAbrir.innerHTML = vazia ? CADEADO + 'Apps trancados'
+                                  : 'Abrir meus apps';
+    }
+  }
+
+  function quadro(agora) {
+    if (t0 === null) t0 = agora;
+    var t = agora - t0;
+
+    respiro = ((t / 4200) % 1);
+
+    if (piscaEm < 0 && t > proximaPiscada) { piscaEm = t; }
+    if (piscaEm >= 0) {
+      var tp = (t - piscaEm) / 170;
+      if (tp >= 1) {
+        piscada = 0; piscaEm = -1;
+        proximaPiscada = t + 2800 + Math.random() * 3400;
+      } else { piscada = tp; }
+    }
+
+    if (olhaEm < 0 && t > proximaOlhada) { olhaEm = t; }
+    if (olhaEm >= 0) {
+      var to = (t - olhaEm) / 1240;
+      if (to >= 1) {
+        olhada = 0; olhaEm = -1;
+        proximaOlhada = t + 6800 + Math.random() * 5200;
+      } else { olhada = olhar(to); }
+    }
+
+    if (festaEm >= 0) {
+      var tf = (t - festaEm) / 520;
+      if (tf >= 1) { festa = 0; festaEm = -1; } else { festa = salto(tf); }
+    }
+
+    /* A carga anda em direcao ao alvo. Enchendo e' rapido (cumpriu o
+       habito, a recompensa tem que ser imediata); esvaziando e' devagar,
+       porque e' o tempo passando. */
+    if (Math.abs(carga - alvo) > 0.0008) {
+      var passo = alvo > carga ? 0.028 : 0.009;
+      carga += (alvo - carga) * passo * 6;
+      if (Math.abs(carga - alvo) <= 0.0008) carga = alvo;
+      escrever();
+    }
+    sono = carga <= 0.004 ? ((t / 3400) % 1) : -1;
+
+    /* O cronometro do cartao, um passo por segundo de verdade. */
+    var seg = Math.floor(t / 1000);
+    if (seg !== ultimoSeg) {
+      ultimoSeg = seg;
+      passouSeg = passouSeg < 240 ? passouSeg + 1 : 0;
+      if (alvoNum && !alvoNum.hidden) alvoNum.textContent = relogio();
+    }
+
+    desenhar();
+    requestAnimationFrame(quadro);
+  }
+
+  /* ---- o botao.
+     E' o circulo do meio da barra de abas, que no app e' justamente a
+     aba da bateria. Aqui ele faz a TROCA que o app inteiro existe pra
+     fazer: cumpriu um habito, o Ion comemora e a bateria volta. Tocar de
+     novo mostra o outro lado, a bateria descendo. */
+  var bt = document.getElementById('ion-botao');
+  var dica = document.getElementById('ion-dica');
+  if (bt) {
+    bt.addEventListener('click', function () {
+      /* Anda um degrau no sentido atual e inverte na ponta, entao
+         nenhum toque fica sem efeito: 1h, cheia, 1h, zero, 1h, cheia. */
+      NIVEL += SENTIDO;
+      if (NIVEL >= DEGRAUS.length - 1) { NIVEL = DEGRAUS.length - 1; SENTIDO = -1; }
+      else if (NIVEL <= 0) { NIVEL = 0; SENTIDO = 1; }
+      var antes = alvo;
+      alvo = DEGRAUS[NIVEL];
+      if (alvo > antes) {
+        // o Ion so comemora quando GANHA tempo
+        festaEm = performance.now() - t0;
+        festa = 0.001;
+        // e o anel do dia anda junto: o que foi recuperado hoje nao
+        // volta atras quando o tempo e' gasto depois.
+        arco();
+      }
+      bt.classList.remove('pulou');
+      // reflow forcado: sem ele a classe sai e volta no mesmo quadro e a
+      // animacao nao reinicia
+      void bt.offsetWidth;
+      bt.classList.add('pulou');
+      if (dica) {
+        // Os dois textos tem 13 caracteres: a pilula nao muda de
+        // largura a cada toque. O que conta a historia e' o CARTAO de
+        // estado dentro do celular, nao este rotulo - rotulo de botao
+        // serve pra dizer o que fazer, nao pra narrar.
+        dica.textContent = 'Toque de novo';
+      }
+    });
+  }
+
+  escrever();
+  if (parado) { carga = alvo; escrever(); desenhar(); return; }
+  requestAnimationFrame(quadro);
+})();
+
+
+/* ===================================================================
+   A JORNADA. Nenhum degrau fica apagado: os seis aparecem acesos.
+   No computador o realce e' o mouse por cima, e quem faz isso e' o
+   CSS (:hover). No celular nao ha mouse, entao o realce acompanha a
+   rolagem: fica aceso o Ion que estiver mais perto do meio da tela.
+   O painel "Sua sequencia" saiu a pedido dele.
+   =================================================================== */
+(function () {
+  var secao = document.getElementById('jornada');
+  if (!secao) return;
+  var itens = secao.querySelectorAll('.jor-item');
+  if (!itens.length) return;
+
+  /* Se o aparelho tem mouse de verdade, o CSS ja' resolve e o JS sai
+     de cena - senao os dois brigariam pelo mesmo realce. */
+  var temMouse = window.matchMedia
+    && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (temMouse) return;
+
+  var parado = window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var pedido = false;
+  function medir() {
+    pedido = false;
+    var meio = (window.innerHeight || 800) / 2;
+    var perto = -1, menor = 1e9;
+    for (var i = 0; i < itens.length; i++) {
+      var r = itens[i].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > (window.innerHeight || 800)) continue;
+      var d = Math.abs((r.top + r.bottom) / 2 - meio);
+      if (d < menor) { menor = d; perto = i; }
+    }
+    for (var k = 0; k < itens.length; k++)
+      itens[k].classList.toggle('agora', k === perto);
+  }
+  function aoRolar() {
+    if (pedido) return;
+    pedido = true;
+    window.requestAnimationFrame(medir);
+  }
+  if (parado) return;
+  window.addEventListener('scroll', aoRolar, {passive:true});
+  window.addEventListener('resize', aoRolar);
+  medir();
+})();
+</script>
+
+</body>
+</html>
