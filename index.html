@@ -1515,7 +1515,14 @@ function mistura(a, b, t) {
      via. Aqui a caixa sobe o tanto que falta e quem fica no meio e' o
      bicho, nao o quadro. Medido no canvas ate' os dois centros
      baterem. */
-  var SUBIR = 0;
+  /* MEDIDO, nao chutado: com a caixa centrada igual ao app, o bicho
+     ficava com 31,4px de folga em cima e 22,2px embaixo dentro de um
+     anel de 120 - 4,6px abaixo do meio, e e' isso que se enxerga.
+     O desvio nasce do proprio quadro: dentro dos 250 de altura o
+     desenho vai de 40 (bico) a 238 (pe'), ou seja o bicho esta'
+     centrado em 139 e nao em 125. 14 unidades fecham a conta, e com
+     elas as duas folgas ficam iguais. */
+  var SUBIR = 14;
 
   function desenhar() {
     var L = window.__ionQuadro.larg + MARGEM * 2;
