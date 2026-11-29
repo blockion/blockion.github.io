@@ -496,7 +496,15 @@
      `width` (208), e o Ion saia com o DOBRO do tamanho, enchendo a tela
      do celular. */
   /* 56% do diametro do anel, como o FittedBox do AnelDoDia descreve. */
-  .lp-fone .bicho canvas{display:block;width:67px;height:auto;
+  /* 115px. Duas contas de uma vez:
+     1. o quadro do Ion ganhou 44 de margem de cada lado pro brilho
+        caber sem bater na borda (ver MARGEM no script), entao o
+        canvas e' 288 de largura onde o corpo ocupa 168;
+     2. o corpo tem que ser 56% do diametro do anel, que e' o numero
+        do anel_do_dia.dart. Estava 47% aqui e 67% no celular - dois
+        valores, nenhum deles o do app.
+     0,56 x 120 = 67,2 de corpo; 67,2 x 288/168 = 115,2 de canvas. */
+  .lp-fone .bicho canvas{display:block;width:115px;height:auto;
     position:relative;z-index:1}
   .lp-fone .tempao{font-family:var(--display);text-align:center;color:#fff;
     font-size:40px;font-weight:800;letter-spacing:.3px;line-height:1;
@@ -593,7 +601,11 @@
     /* Aqui, e nao na media query de cima: aquela vem ANTES da regra
        base de 104px no arquivo e perdia por ordem, com a mesma
        especificidade. */
-    .lp-fone .bicho canvas{width:96px}
+    /* o mesmo 115 da regra base: o anel continua 120 no celular,
+       entao a conta dos 56% nao muda. Fica aqui, e nao e' redundante:
+       a media query de cima vem ANTES da regra base no arquivo e
+       perderia por ordem, com a mesma especificidade. */
+    .lp-fone .bicho canvas{width:115px}
   }
 </style>
 </head>
@@ -1210,20 +1222,18 @@ function ion(ctx, f, comLuzNaTesta, kForcado, anim) {
   ctx.fill();
   ctx.restore();
 
-  // brilho de fora. RADIAL, e nao o corpo borrado: um rrect com blur
-  // guarda os proprios cantos e desenha um quadrado claro atras do
-  // Ion - foi isso que ele viu como "fundo meio quadrado". Circulo
-  // nao tem canto nenhum pra vazar.
+  // brilho de fora: o _brilhoDeFora do ion.dart, letra por letra -
+  // o RRect do corpo com blur 8+16f e alpha 0,08+0,20f. No app ele
+  // vaza pra fora da caixa e morre no ar, porque o paint() nao tem
+  // clipRect. Num <canvas> nada vaza: o borrao para na borda, e
+  // quatro paradas retas em volta de um brilho sao um quadrado. Por
+  // isso o QUADRO ganhou margem no desenhar() - o desenho e' o mesmo,
+  // a folga e' que mudou.
   ctx.save();
-  const gy = BY + BH / 2;
-  const raioLuz = Math.max(BW, BH) * (0.62 + 0.16 * f);
-  let luz = ctx.createRadialGradient(MEIO, gy, Math.min(BW, BH) * 0.30,
-                                     MEIO, gy, raioLuz);
-  luz.addColorStop(0, `rgba(63,224,176,${0.10 + 0.22 * f})`);
-  luz.addColorStop(0.55, `rgba(63,224,176,${0.05 + 0.11 * f})`);
-  luz.addColorStop(1, 'rgba(63,224,176,0)');
-  ctx.fillStyle = luz;
-  ctx.fillRect(0, 0, Q_LARG, Q_ALT);
+  ctx.filter = `blur(${8 + 16 * f}px)`;
+  ctx.fillStyle = `rgba(63,224,176,${0.08 + 0.20 * f})`;
+  rrect(ctx, BX, BY, BW, BH, RAIO);
+  ctx.fill();
   ctx.restore();
 
   // bico
@@ -1470,8 +1480,21 @@ function mistura(a, b, t) {
     return -1 + easeInOutCubic((t - 0.80) / 0.20);
   }
 
+  /* MARGEM DO QUADRO. O quadro do Ion e' 200 x 250 e o corpo deixa 16
+     unidades de folga ate a beirada. O brilho de fora chega a blur 24
+     com a bateria cheia, ou seja, passa MUITO dos 16 - e no <canvas>
+     o que passa da borda nao vaza, para reto. Quatro paradas retas em
+     volta de um brilho sao um quadrado, e era ele que aparecia atras
+     do bicho. No app isso nao acontece porque o paint() nao corta
+     nada: o borrao sai da caixa e some no ar.
+     44 da' folga pra quase dois sigmas do blur maximo. O desenho
+     continua do mesmo tamanho na tela: o canvas e' que fica maior na
+     mesma proporcao (o CSS pede 90px em vez de 67). */
+  var MARGEM = 44;
+
   function desenhar() {
-    var L = window.__ionQuadro.larg, A = window.__ionQuadro.alt;
+    var L = window.__ionQuadro.larg + MARGEM * 2;
+    var A = window.__ionQuadro.alt + MARGEM * 2;
     var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     var larguraCss = cv.clientWidth || 104;
     var alturaCss = Math.round(larguraCss * (A / L));
@@ -1485,6 +1508,7 @@ function mistura(a, b, t) {
     var e = cv.width / L;
     ctx.save();
     ctx.scale(e, e);
+    ctx.translate(MARGEM, MARGEM);
     window.__ion(ctx, carga, false, null, {
       respiro: respiro, festa: festa, piscada: piscada,
       olhadaDx: olhada, sono: sono
