@@ -513,11 +513,13 @@
      1. o quadro do Ion ganhou 44 de margem de cada lado pro brilho
         caber sem bater na borda (ver MARGEM no script), entao o
         canvas e' 288 de largura onde o corpo ocupa 168;
-     2. o corpo tem que ser 56% do diametro do anel, que e' o numero
-        do anel_do_dia.dart. Estava 47% aqui e 67% no celular - dois
-        valores, nenhum deles o do app.
-     0,56 x 120 = 67,2 de corpo; 67,2 x 288/168 = 115,2 de canvas. */
-  .lp-fone .bicho canvas{display:block;width:115px;height:auto;
+     2. o 56% do anel_do_dia.dart e' da CAIXA do Ion, nao do corpo
+        dele - e' por isso que o comentario de la' diz "56% do
+        diametro, ou seja 70% em altura": 200 x 250 na mesma conta.
+        Eu tinha lido como se fosse o corpo e o bicho saiu 70% maior
+        do que no app, transbordando o circulo.
+     0,56 x 120 = 67,2 de CAIXA; 67,2 x 288/200 = 96,8 de canvas. */
+  .lp-fone .bicho canvas{display:block;width:97px;height:auto;
     position:relative;z-index:1}
   .lp-fone .tempao{font-family:var(--display);text-align:center;color:#fff;
     font-size:40px;font-weight:800;letter-spacing:.3px;line-height:1;
@@ -618,7 +620,7 @@
        entao a conta dos 56% nao muda. Fica aqui, e nao e' redundante:
        a media query de cima vem ANTES da regra base no arquivo e
        perderia por ordem, com a mesma especificidade. */
-    .lp-fone .bicho canvas{width:115px}
+    .lp-fone .bicho canvas{width:97px}
   }
 </style>
 </head>
@@ -1513,7 +1515,7 @@ function mistura(a, b, t) {
      via. Aqui a caixa sobe o tanto que falta e quem fica no meio e' o
      bicho, nao o quadro. Medido no canvas ate' os dois centros
      baterem. */
-  var SUBIR = 14;
+  var SUBIR = 0;
 
   function desenhar() {
     var L = window.__ionQuadro.larg + MARGEM * 2;
